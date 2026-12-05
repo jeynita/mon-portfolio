@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description" content="Portfolio de Dieynaba Baldé, étudiante en informatique à l'ESP de Dakar, à la recherche d'une alternance en développement logiciel.">
+    <meta name="author" content="Dieynaba Baldé">
     <meta name="theme-color" content="#F3EADB">
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,15 +16,41 @@
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Dieynaba Baldé">
     <meta property="og:title" content="Portfolio de Dieynaba Baldé | Étudiante en génie logiciel">
-    <meta property="og:description" content="Je transforme mes idées en projets qui marchent. Applications web et Java, de l'idée à la mise en ligne. À la recherche d'une alternance à Dakar.">
+    <meta property="og:description" content="Dalal ak jàmm ! Bienvenue sur mon portfolio : applications web et Java, de l'idée à la mise en ligne. À la recherche d'une alternance à Dakar.">
     <meta property="og:url" content="https://jeynita.github.io/mon-portfolio/">
-    <meta property="og:image" content="https://jeynita.github.io/mon-portfolio/preview.png">
+    <meta property="og:image" content="https://jeynita.github.io/mon-portfolio/preview-v2.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Dieynaba Baldé, étudiante en génie logiciel à Dakar">
+    <meta property="og:image:alt" content="Dalal ak jàmm : portfolio de Dieynaba Baldé, étudiante à l'ESP de Dakar">
     <meta name="twitter:card" content="summary_large_image">
 
-    <title>Portfolio de Dieynaba Baldé </title>
+    <title>Portfolio de Dieynaba Baldé</title>
+
+    <!-- Données structurées : aide les moteurs de recherche à reconnaître ton profil -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dieynaba Baldé",
+        "url": "https://jeynita.github.io/mon-portfolio/",
+        "jobTitle": "Étudiante en informatique",
+        "description": "Étudiante en informatique à l'ESP de Dakar, à la recherche d'une alternance en développement logiciel.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dakar",
+            "addressCountry": "SN"
+        },
+        "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "École Supérieure Polytechnique de Dakar"
+        },
+        "sameAs": [
+            "https://github.com/jeynita",
+            "https://www.linkedin.com/in/dieynaba-balde-01b881343"
+        ]
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,29 +104,29 @@
 
     <main>
 
-        <!--
-            1. ACCUEIL
-        -->
+        <!-- =========================
+             1. ACCUEIL
+        ========================== -->
         <section class="hero" id="accueil">
             <div class="hero-text">
                 <p class="eyebrow">DIEYNABA BALDÉ · ÉTUDIANTE EN GÉNIE LOGICIEL</p>
 
-                <h1 id="hero-title">
-                    Je transforme mes idées en projets qui
-                    <span class="hl">marchent.</span>
+                <h1 id="hero-title" lang="wo">
+                    Dalal ak
+                    <span class="hl">jàmm.</span>
                 </h1>
 
                 <p class="hero-description">
-                    Étudiante en DIT1 Informatique à l'ESP de Dakar,
-                    je conçois et je déploie des applications web et Java de l'idée à la mise en ligne.
+                    Juste une étudiante en DIT1 Informatique à l'ESP de Dakar qui conçoit et déploie
+                    des applications web et Java, en partant de l'idée jusqu'à la mise en ligne.
                 </p>
 
-                <p class="status">À la recherche d'une alternance à Dakar </p>
+                <p class="status">À la recherche d'une alternance à Dakar</p>
 
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="#projets">Voir mes projets</a>
                     <a class="btn btn-secondary" href="#contact">Me contacter</a>
-                                        <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" download="CV-Dieynaba-Balde.pdf">Télécharger mon CV</a>
+                    <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" download="CV-Dieynaba-Balde.pdf" type="application/pdf">Télécharger mon CV</a>
                 </div>
             </div>
 
@@ -122,9 +149,9 @@
         </div>
 
 
-        <!--
-            2. PROJETS
-        -->
+        <!-- =========================
+             2. PROJETS
+        ========================== -->
         <section class="section" id="projets">
             <p class="section-label">Projets</p>
             <h2>Ce que j'ai construit</h2>
@@ -133,7 +160,6 @@
 
                 <!-- Sénégal Challenge -->
                 <article class="card">
-                    
                     <a class="card-shot" href="https://senegal-challenge.netlify.app" target="_blank" rel="noopener" aria-label="Ouvrir Sénégal Challenge">
                         <span class="card-shot__bar" aria-hidden="true"><i></i><i></i><i></i><em>senegal-challenge.netlify.app</em></span>
                         <img src="images/senegal-challenge.jpg" alt="Capture d'écran du jeu Sénégal Challenge" loading="lazy" decoding="async">
@@ -153,10 +179,10 @@
 
                 <!-- SénSanté -->
                 <article class="card">
-                                    <div class="card-shot">
+                    <div class="card-shot">
                         <span class="card-shot__bar" aria-hidden="true"><i></i><i></i><i></i><em>sensante · interface web</em></span>
                         <img src="images/sensante.jpg" alt="Interface web de SénSanté" loading="lazy" decoding="async">
-                    </div> 
+                    </div>
                     <p class="card-tag">Machine Learning · Python, FastAPI</p>
                     <h3>SénSanté</h3>
                     <p>
@@ -174,7 +200,7 @@
                     </div>
                 </article>
 
-                                <!-- Application Bibliothèque -->
+                <!-- Application Bibliothèque -->
                 <article class="card">
                     <p class="card-tag">Application Java · Gestion de bibliothèque</p>
                     <h3>Application Bibliothèque</h3>
@@ -182,7 +208,6 @@
                         Application Java de gestion de bibliothèque, réalisée à l'École Supérieure
                         Polytechnique de Dakar.
                     </p>
-                
                     <div class="card-links">
                         <a class="btn btn-secondary" href="https://github.com/jeynita/application-bibliotheque" target="_blank" rel="noopener">Code source</a>
                     </div>
@@ -190,7 +215,7 @@
 
                 <!-- Site Actu Dynamique -->
                 <article class="card">
-                                        <div class="card-shot">
+                    <div class="card-shot">
                         <span class="card-shot__bar" aria-hidden="true"><i></i><i></i><i></i><em>localhost/Site_Actu_Dynamique</em></span>
                         <img src="images/site-actu-dynamique.jpg" alt="Page d'accueil du Site Actu Dynamique" loading="lazy" decoding="async">
                     </div>
@@ -202,7 +227,6 @@
                         sessions pour protéger les pages, requêtes préparées contre les injections SQL
                         et validation des formulaires côté client et côté serveur.
                     </p>
-                
                     <div class="card-links">
                         <a class="btn btn-secondary" href="https://github.com/jeynita/Site_Actu_Dynamique" target="_blank" rel="noopener">Code source</a>
                     </div>
@@ -212,9 +236,9 @@
         </section>
 
 
-        <!-- 
-            3. À PROPOS
-        -->
+        <!-- =========================
+             3. À PROPOS
+        ========================== -->
         <section class="section" id="a-propos">
             <p class="section-label">À propos</p>
             <h2>Mon parcours</h2>
@@ -229,8 +253,10 @@
 
                 <div class="about-text">
                     <p class="lead">
-                        J'aime comprendre comment les choses fonctionnent, expérimenter, puis mettre en ligne
-                        ce que j'ai construit. Je progresse en créant des projets concrets et en apprenant de chaque bug.
+                        Je suis une personne particulièrement curieuse. J'aime comprendre comment les choses
+                        fonctionnent, les expérimenter, puis essayer à mon tour de construire.
+                        Chaque projet sur lequel je travaille me permet de gagner en maturité
+                        dans l'écosystème de la tech.
                     </p>
 
                     <ol class="timeline">
@@ -247,8 +273,8 @@
                             <p><strong>DUT en génie logiciel</strong>, École Supérieure Polytechnique, Dakar</p>
                         </li>
                         <li>
-                            <span class="timeline-date">2023-2024</span>
-                            <p><strong>BAC en S2</strong>, Groupe Scolaire Seydou Nourou Tall, Pikine</p>
+                            <span class="timeline-date">2023 - 2024</span>
+                            <p><strong>BAC S2</strong>, Groupe Scolaire Seydou Nourou Tall, Pikine</p>
                         </li>
                     </ol>
                 </div>
@@ -256,9 +282,9 @@
         </section>
 
 
-        <!-- 
-            4. COMPÉTENCES
-        -->
+        <!-- =========================
+             4. COMPÉTENCES
+        ========================== -->
         <section class="section" id="competences">
             <p class="section-label">Compétences</p>
             <h2>Ce que je maîtrise</h2>
@@ -285,21 +311,20 @@
         </section>
 
 
-        <!-- 
-            5. CONTACT
-         -->
+        <!-- =========================
+             5. CONTACT
+        ========================== -->
         <section class="section" id="contact">
             <p class="section-label">Contact</p>
             <h2>Travaillons ensemble</h2>
 
-        <p class="lead">
-                Je cherche une alternance en développement logiciel à Dakar, idéalement orientée backend.
-                Écris-moi pour en discuter.
+            <p class="lead">
+                Si mon profil t'intéresse, n'hésite pas à m'écrire. J'ai hâte de te lire !
             </p>
 
             <div class="contact-links">
                 <a class="btn btn-primary" href="mailto:dieynababalde362@gmail.com">Envoyer un e-mail</a>
-                                <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" download="CV-Dieynaba-Balde.pdf">Télécharger mon CV</a>
+                <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" download="CV-Dieynaba-Balde.pdf" type="application/pdf">Télécharger mon CV</a>
                 <a class="btn btn-secondary" href="https://www.linkedin.com/in/dieynaba-balde-01b881343" target="_blank" rel="noopener">LinkedIn</a>
                 <a class="btn btn-secondary" href="https://github.com/jeynita" target="_blank" rel="noopener">GitHub</a>
             </div>
@@ -308,9 +333,10 @@
     </main>
 
     <footer class="footer">
-        <p>Dieynaba Baldé - Dakar - Sénégal.</p>
+        <p>Dieynaba Baldé · Dakar · Sénégal</p>
     </footer>
 
+    <!-- Transition « livre » (animée par GSAP) -->
     <div class="book" id="book" aria-hidden="true">
         <div class="book__left">
             <p class="book__brand">dieynaba.baldé</p>

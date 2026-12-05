@@ -45,6 +45,8 @@ body {
     overflow-x: clip;
 }
 
+
+
 /* Grain de papier */
 body::after {
     content: "";
@@ -307,6 +309,9 @@ h3 {
 }
 
 /*  Accueil  */
+.hero h1 {
+    font-size: clamp(3.4rem, 11vw, 6.2rem);
+}
 
 .hero {
     display: grid;
