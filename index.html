@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Dieynaba Baldé">
-    <meta property="og:title" content="Portfolio de Dieynaba Baldé | Étudiante en génie logiciel">
+    <meta property="og:title" content="Portfolio de Dieynaba Baldé | Étudiante en informatique">
     <meta property="og:description" content="Dalal ak jàmm ! Bienvenue sur mon portfolio : applications web et Java, de l'idée à la mise en ligne. À la recherche d'une alternance à Dakar.">
     <meta property="og:url" content="https://jeynita.github.io/mon-portfolio/">
     <meta property="og:image" content="https://jeynita.github.io/mon-portfolio/preview-v2.png">
@@ -25,7 +25,7 @@
     <meta property="og:image:alt" content="Dalal ak jàmm : portfolio de Dieynaba Baldé, étudiante à l'ESP de Dakar">
     <meta name="twitter:card" content="summary_large_image">
 
-    <title>Portfolio de Dieynaba Baldé</title>
+    <title>Portfolio de Dieynaba Baldé | Étudiante en informatique à Dakar</title>
 
     <!-- Données structurées : aide les moteurs de recherche à reconnaître ton profil -->
     <script type="application/ld+json">
@@ -60,13 +60,19 @@
     >
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="tour.css">
+    <link rel="stylesheet" href="cv.css">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="events.css">
 
     <script>document.documentElement.classList.add("js");</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
     <script src="script.js" defer></script>
     <script src="tour.js" defer></script>
+    <script src="cv.js" defer></script>
+    <script src="events.js" defer></script>
 </head>
 
 <body>
@@ -109,7 +115,7 @@
         ========================== -->
         <section class="hero" id="accueil">
             <div class="hero-text">
-                <p class="eyebrow">DIEYNABA BALDÉ · ÉTUDIANTE EN GÉNIE LOGICIEL</p>
+                <p class="eyebrow">DIEYNABA BALDÉ · ÉTUDIANTE EN INFORMATIQUE</p>
 
                 <h1 id="hero-title" lang="wo">
                     Dalal ak
@@ -126,7 +132,7 @@
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="#projets">Voir mes projets</a>
                     <a class="btn btn-secondary" href="#contact">Me contacter</a>
-                    <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" download="CV-Dieynaba-Balde.pdf" type="application/pdf">Télécharger mon CV</a>
+                    <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" target="_blank" rel="noopener" data-cv-open>Consulter mon CV</a>
                 </div>
             </div>
 
@@ -283,6 +289,60 @@
 
 
         <!-- =========================
+             VIE ASSOCIATIVE ET ÉVÉNEMENTS
+        ========================== -->
+        <section class="section" id="engagement">
+            <p class="section-label">Engagement</p>
+            <h2>Vie associative et événements</h2>
+
+            <p class="lead">
+                Au-delà du code, j'aime m'engager dans des projets collectifs :
+                hackathons, vie associative et événements.
+            </p>
+
+            <!--
+                Pour enrichir une carte, ajoute dans <div class="event-tags"> :
+                    <span class="event-tag">Mois année</span>
+                et après le titre :
+                    <p><strong>Mon rôle :</strong> ...</p>
+            -->
+            <div class="events-grid">
+
+                <article class="event">
+                    <span class="event-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
+                    </span>
+                    <div class="event-tags">
+                        <span class="event-tag">Hackathon</span>
+                        <span class="event-tag">Dakar</span>
+                    </div>
+                    <h3>Hackathon du Musée des Civilisations Noires</h3>
+                    <p>
+                        J'ai participé à un hackathon réalisé pour le Musée des Civilisations Noires,
+                        à Dakar.
+                    </p>
+                </article>
+
+                <article class="event event--alt">
+                    <span class="event-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.2c2.4.4 4 2.4 4 5.2"/></svg>
+                    </span>
+                    <div class="event-tags">
+                        <span class="event-tag">Vie associative</span>
+                        <span class="event-tag">ESP</span>
+                    </div>
+                    <h3>Club Synapse, École Supérieure Polytechnique</h3>
+                    <p>
+                        Membre du club Synapse de l'ESP. J'ai participé à plusieurs événements,
+                        dont l'organisation du 60e anniversaire de l'école.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
              4. COMPÉTENCES
         ========================== -->
         <section class="section" id="competences">
@@ -324,7 +384,7 @@
 
             <div class="contact-links">
                 <a class="btn btn-primary" href="mailto:dieynababalde362@gmail.com">Envoyer un e-mail</a>
-                <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" download="CV-Dieynaba-Balde.pdf" type="application/pdf">Télécharger mon CV</a>
+                <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" target="_blank" rel="noopener" data-cv-open>Consulter mon CV</a>
                 <a class="btn btn-secondary" href="https://www.linkedin.com/in/dieynaba-balde-01b881343" target="_blank" rel="noopener">LinkedIn</a>
                 <a class="btn btn-secondary" href="https://github.com/jeynita" target="_blank" rel="noopener">GitHub</a>
             </div>
