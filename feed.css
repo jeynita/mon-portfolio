@@ -487,3 +487,33 @@
     .feed-slide.is-active .feed-card { animation: none; }
     .feed-burst { animation-duration: 0.01s; }
 }
+
+/* ---------- Images illustratives ---------- */
+
+.feed-image {
+    display: block;
+    width: 100%;
+    height: clamp(96px, 20dvh, 150px);
+    margin: 0 0 14px;
+    border: 3px solid var(--feed-ink);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--feed-ink);
+    background: var(--bg);
+    object-fit: cover;
+    object-position: top;
+}
+
+.feed-image.is-portrait {
+    width: clamp(84px, 16dvh, 112px);
+    height: clamp(84px, 16dvh, 112px);
+    border-radius: 50%;
+    object-position: center;
+}
+
+@media (max-height: 700px) {
+    .feed-slide { padding-top: 84px; }
+    .feed-card { padding: 20px 16px 18px; }
+    .feed-title { font-size: clamp(2rem, 9vw, 2.8rem); }
+    .feed-text { font-size: 1rem; margin-bottom: 10px; }
+    .feed-num { display: none; }
+}

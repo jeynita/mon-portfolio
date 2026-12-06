@@ -29,7 +29,15 @@
             chips: ["Alternance recherchée", "Dakar"]
         },
         {
+            theme: "ochre", kicker: "À propos", sticker: "C'est moi !",
+            title: "Une tête <em>curieuse</em>",
+            text: "J'aime comprendre comment les choses fonctionnent, les expérimenter, puis essayer à mon tour de construire.",
+            chips: ["DIT Informatique · ESP", "Stage InTouch Group", "DUT génie logiciel"],
+            image: { src: "images/photo.jpg", alt: "Portrait de Dieynaba Baldé", portrait: true }
+        },
+        {
             theme: "clay", kicker: "Projet 01 · Jeu web", sticker: "À jouer !",
+            image: { src: "images/senegal-challenge.jpg", alt: "Capture du jeu Sénégal Challenge" },
             title: "Sénégal <em>Challenge</em>",
             text: "Un jeu de mime à jouer entre amis, sur un seul téléphone.",
             chips: ["HTML", "CSS", "JavaScript"],
@@ -41,6 +49,7 @@
         },
         {
             theme: "ink", kicker: "Projet 02 · Machine Learning",
+            image: { src: "images/sensante.jpg", alt: "Interface web de SénSanté" },
             title: "Sén<em>Santé</em>",
             text: "Tu saisis des symptômes, un modèle prédit la maladie la plus probable.",
             note: "Projet académique. Ne remplace pas un avis médical.",
@@ -50,6 +59,7 @@
         },
         {
             theme: "ochre", kicker: "Projet 03 · Site dynamique",
+            image: { src: "images/site-actu-dynamique.jpg", alt: "Page d'accueil du Site Actu Dynamique" },
             title: "Site Actu <em>Dynamique</em>",
             text: "Un site d'actualité avec trois profils : visiteur, éditeur et administrateur.",
             chips: ["PHP", "MySQL", "JavaScript"],
@@ -121,6 +131,17 @@
 
         const card = el("div", "feed-card");
         let order = 0;
+        if (data.image) {
+            const img = el("img", `feed-image${data.image.portrait ? " is-portrait" : ""}`);
+            img.src = data.image.src;
+            img.alt = data.image.alt;
+            img.width = data.image.portrait ? 120 : 400;
+            img.height = data.image.portrait ? 120 : 150;
+            img.decoding = "async";
+            if (index > 1) img.loading = "lazy";
+            card.appendChild(setReveal(img, order++));
+        }
+
         card.appendChild(setReveal(el("span", "feed-kicker", data.kicker), order++));
 
         const title = el("h2", "feed-title");
