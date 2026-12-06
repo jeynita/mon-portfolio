@@ -366,4 +366,22 @@
     }
 
     triggers.forEach((trigger) => trigger.addEventListener("click", open));
+
+    /* ---------- Bouton fixe sur l'écran ---------- */
+    // Reste visible pendant tout le défilement ; il se cache tant que le bouton de l'accueil est visible.
+
+    const heroButton = triggers[0];
+    const floating = el("button", "btn btn-feed feed-float", heroButton.textContent.trim() || "Découvrir en swipe");
+    floating.type = "button";
+    floating.classList.add("is-hidden");
+    floating.addEventListener("click", open);
+    document.body.appendChild(floating);
+
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+            floating.classList.toggle("is-hidden", entry.isIntersecting);
+        }, { threshold: 0.5 }).observe(heroButton);
+    } else {
+        floating.classList.remove("is-hidden");
+    }
 })();
