@@ -18,7 +18,7 @@
         {
             intro: true,
             title: "Bienvenue !",
-            text: "Cela te dit une visite guidée ? .",
+            text: "Tu veux faire une petite visite guidée ?",
             next: "C'est parti",
             skip: "Non merci"
         },
@@ -30,9 +30,15 @@
             wait: {
                 selector: "#draw-button",
                 hint: "À toi : clique sur « Tirer un mot »",
-                done: "Bien joué ! Sous le mot tiré, tu vois la preuve ;c'est a dire le projet où je l'ai utilisé.",
+                done: "Bien joué ! Sous le mot tiré, tu vois la preuve : le projet dans lequel je l'ai utilisé.",
                 delay: 500
             }
+        },
+        {
+            title: "Version swipe",
+            text: "Pressé(e) ? « Découvrir en swipe » montre mon portfolio comme un fil d'écrans : tu glisses vers le haut, et tu peux même doubler-toucher pour mettre un cœur.",
+            target: ".hero [data-feed-open]",
+            pad: 12
         },
         {
             title: "Tourne les pages",
@@ -48,7 +54,7 @@
         },
         {
             title: "Mes projets",
-            text: "Chaque carte mène au code source sur GitHub.  De plus, le Sénégal Challenge se joue est deja en ligne.",
+            text: "Chaque carte mène au code source sur GitHub. Sénégal Challenge est déjà en ligne : tu peux y jouer.",
             target: "#projets .card",
             pad: 12
         },
@@ -59,8 +65,14 @@
             pad: 14
         },
         {
+            title: "Mon engagement",
+            text: "Hackathon, club Synapse, 60e anniversaire de l'ESP : je m'investis aussi en dehors du code.",
+            target: "#engagement .events-grid",
+            pad: 14
+        },
+        {
             title: "Parlons-nous",
-                                    text: "Je cherche une alternance en développement logiciel à Dakar. Écris-moi, ou consulte mon CV.",
+            text: "Je cherche une alternance en développement logiciel à Dakar. Écris-moi, ou consulte mon CV.",
             target: "#contact .contact-links",
             pad: 14
         }
@@ -411,7 +423,7 @@
         const last = index === STEPS.length - 1;
 
         card.classList.toggle("is-intro", Boolean(step.intro));
-        badge.textContent = step.intro ? "Visite express · 30 s" : `Étape ${index} sur ${TOTAL}`;
+        badge.textContent = step.intro ? "Visite express · 1 min" : `Étape ${index} sur ${TOTAL}`;
         title.textContent = step.title;
         text.textContent = step.text;
         hint.hidden = true;
@@ -462,6 +474,11 @@
         nextButton.focus({ preventScroll: true });
     }
 
+    /* Un élément absent ou caché (ex. bouton swipe sur un navigateur ancien) est sauté. */
+    function isVisible(element) {
+        return Boolean(element) && !element.hidden && element.getClientRects().length > 0;
+    }
+
     function go(i) {
         const id = ++runId;
         const step = STEPS[i];
@@ -477,7 +494,7 @@
 
         const element = document.querySelector(step.target);
 
-        if (!element) {
+        if (!isVisible(element)) {
             /* Élément introuvable : on passe à l'étape suivante. */
             if (i < STEPS.length - 1) go(i + 1);
             else closeTour(true);
@@ -560,7 +577,7 @@
     }
 
     function openTour() {
-        if (isOpen) return;
+        if (isOpen || document.querySelector(".feed.is-open")) return;
 
         isOpen = true;
         shown = false;

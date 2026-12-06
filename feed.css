@@ -983,3 +983,103 @@
         transition: none;
     }
 }
+
+/* ---------- Mini-visite guidée du feed (feed-tour.js) ---------- */
+
+.feed-coach {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+}
+
+.feed-coach[hidden] {
+    display: none;
+}
+
+.feed-coach-spot {
+    position: absolute;
+    border-radius: 20px;
+    box-shadow: 0 0 0 9999px rgba(18, 24, 42, 0.74), 0 0 0 3px var(--f-ochre);
+    pointer-events: none;
+    transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: feed-coach-ring 1.8s ease-out infinite;
+}
+
+@keyframes feed-coach-ring {
+    0%   { outline: 0 solid rgba(227, 174, 85, 0.6); outline-offset: 0; }
+    100% { outline: 10px solid rgba(227, 174, 85, 0); outline-offset: 8px; }
+}
+
+.feed-coach-card {
+    position: absolute;
+    padding: 18px 18px 16px;
+    border: 1px solid var(--f-line);
+    border-radius: 24px;
+    background: var(--f-paper);
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+    color: var(--f-ink);
+    transition: top 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: feed-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.feed-coach-card .feed-kicker {
+    margin-bottom: 8px;
+}
+
+.feed-coach-title {
+    margin: 0 0 6px;
+    font: 700 1.3rem / 1.15 "Fraunces", Georgia, serif;
+}
+
+.feed-coach-text {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.feed-coach-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.feed-coach-footer .feed-btn {
+    min-height: 44px;
+    padding: 0 18px;
+}
+
+.feed-coach.is-instant .feed-coach-spot,
+.feed-coach.is-instant .feed-coach-card {
+    transition: none;
+    animation: none;
+}
+
+/* Bouton « Aide » à côté de « Quitter » */
+
+.feed-help {
+    min-height: 44px;
+    margin: 0 8px 0 auto;
+    padding: 0 16px;
+    border: 1px solid var(--f-line);
+    border-radius: 999px;
+    background: var(--f-paper);
+    box-shadow: var(--f-shadow);
+    color: var(--f-ink);
+    font: 700 0.85rem "DM Sans", system-ui, sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.feed-help:focus-visible {
+    outline: 3px solid var(--f-ochre);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feed-coach-spot,
+    .feed-coach-card {
+        transition: none;
+        animation: none;
+    }
+}
