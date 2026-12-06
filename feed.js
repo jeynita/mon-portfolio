@@ -1,387 +1,499 @@
 /* =========================================
-   MODE FEED (façon TikTok)
-   Le contenu est construit seulement quand le visiteur clique
-   sur « Voir en mode feed » : rien n'alourdit le premier affichage.
+   PORTFOLIO — MODE SWIPE
+   Fil plein écran, une idée par écran, dans le style du site
+   (« une journée à Dakar » : du matin au soir, de l'aube à la nuit).
+   - ne charge rien tant qu'on n'ouvre pas le mode swipe
+   - bouton Quitter toujours visible, touche Échap, flèches du clavier
+   - double toucher : un cœur (jeu uniquement, aucun compteur)
 ========================================= */
 
 (() => {
     "use strict";
 
-    const triggers = document.querySelectorAll("[data-feed-open]");
-    if (!triggers.length) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Sans <dialog>, on cache le bouton plutôt que de proposer quelque chose qui ne marche pas.
-    if (typeof HTMLDialogElement === "undefined") {
-        triggers.forEach((t) => { t.hidden = true; });
-        return;
+    const ICONS = {
+        heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+        code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>',
+        share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+        close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+        arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>'
+    };
+
+    /* ---------- Contenu des écrans (textes du portfolio, raccourcis) ---------- */
+
+    function project(shot, alt, tag, title, text, links) {
+        const image = shot
+            ? `<img class="feed-shot" src="${shot}" alt="${alt}" width="800" height="500" loading="lazy" decoding="async">`
+            : "";
+
+        return `${image}
+            <p class="feed-kicker">${tag}</p>
+            <h2 class="feed-title">${title}</h2>
+            <p class="feed-text">${text}</p>
+            <div class="feed-links">${links}</div>`;
     }
 
-    const SITE_URL = "https://jeynita.github.io/mon-portfolio/";
-    const MAIL = "mailto:dieynababalde362@gmail.com";
-
-    /* ---------- Contenu (textes courts, tirés du portfolio) ---------- */
-
-    const SLIDES = [
+    const SCREENS = [
         {
-            theme: "sand", kicker: "Salut", lang: "wo", sticker: "Bienvenue",
-            title: "Dalal ak <em>jàmm.</em>",
-            text: "Étudiante en informatique à l'ESP de Dakar. Je construis des applis, de l'idée à la mise en ligne.",
-            chips: ["Alternance recherchée", "Dakar"]
+            label: "Accueil", theme: "dawn", tone: "light", bare: true,
+            html: `
+                <p class="feed-kicker">Dieynaba Baldé · Étudiante en informatique</p>
+                <h2 class="feed-title feed-title--xl" lang="wo">Dalal ak <span class="feed-hl">jàmm.</span></h2>
+                <p class="feed-text">Juste une étudiante en DIT1 Informatique à l'ESP de Dakar qui conçoit et déploie des applications web et Java.</p>
+                <p class="feed-status">À la recherche d'une alternance à Dakar</p>`
         },
         {
-            theme: "ochre", kicker: "À propos", sticker: "C'est moi !",
-            title: "Une tête <em>curieuse</em>",
-            text: "J'aime comprendre comment les choses fonctionnent, les expérimenter, puis essayer à mon tour de construire.",
-            chips: ["DIT Informatique · ESP", "Stage InTouch Group", "DUT génie logiciel"],
-            image: { src: "images/photo.jpg", alt: "Portrait de Dieynaba Baldé", portrait: true }
+            label: "À propos", theme: "morning", tone: "light",
+            html: `
+                <figure class="feed-portrait">
+                    <span class="feed-portrait-bg" aria-hidden="true"></span>
+                    <div class="feed-portrait-frame"><img src="images/photo.jpg" alt="Portrait de Dieynaba Baldé" width="300" height="300" loading="lazy"></div>
+                </figure>
+                <p class="feed-kicker">À propos</p>
+                <h2 class="feed-title">Curieuse, avant tout</h2>
+                <p class="feed-text">J'aime comprendre comment les choses fonctionnent, les expérimenter, puis essayer à mon tour de construire.</p>
+                <ul class="feed-tags">
+                    <li>DIT Informatique · ESP</li>
+                    <li>Stage de 3 mois chez InTouch Group</li>
+                    <li>DUT en génie logiciel</li>
+                </ul>`
         },
         {
-            theme: "clay", kicker: "Projet 01 · Jeu web", sticker: "À jouer !",
-            image: { src: "images/senegal-challenge.jpg", alt: "Capture du jeu Sénégal Challenge" },
-            title: "Sénégal <em>Challenge</em>",
-            text: "Un jeu de mime à jouer entre amis, sur un seul téléphone.",
-            chips: ["HTML", "CSS", "JavaScript"],
-            actions: [
-                { label: "Jouer", href: "https://senegal-challenge.netlify.app", main: true },
-                { label: "Code source", href: "https://github.com/jeynita/senegal-challenge" }
-            ],
-            code: "https://github.com/jeynita/senegal-challenge"
+            label: "Sénégal Challenge", theme: "noon", tone: "light",
+            repo: "https://github.com/jeynita/senegal-challenge",
+            html: project(
+                "images/senegal-challenge.jpg", "Capture d'écran du jeu Sénégal Challenge",
+                "Jeu web · HTML, CSS, JavaScript", "Sénégal Challenge",
+                "Jeu de mime et de devinettes entre amis, sur un seul téléphone : duos au hasard, saladier de mots, chrono et scores.",
+                '<a class="feed-btn feed-btn--primary" href="https://senegal-challenge.netlify.app" target="_blank" rel="noopener">Jouer</a>' +
+                '<a class="feed-btn" href="https://github.com/jeynita/senegal-challenge" target="_blank" rel="noopener">Code source</a>'
+            )
         },
         {
-            theme: "ink", kicker: "Projet 02 · Machine Learning",
-            image: { src: "images/sensante.jpg", alt: "Interface web de SénSanté" },
-            title: "Sén<em>Santé</em>",
-            text: "Tu saisis des symptômes, un modèle prédit la maladie la plus probable.",
-            note: "Projet académique. Ne remplace pas un avis médical.",
-            chips: ["Python", "FastAPI", "Machine Learning"],
-            actions: [{ label: "Code source", href: "https://github.com/jeynita/sensante", main: true }],
-            code: "https://github.com/jeynita/sensante"
+            label: "SénSanté", theme: "noon", tone: "light",
+            repo: "https://github.com/jeynita/sensante",
+            html: project(
+                "images/sensante.jpg", "Interface web de SénSanté",
+                "Machine Learning · Python, FastAPI", "SénSanté",
+                "Pré-diagnostic par Machine Learning : à partir des symptômes, le modèle prédit paludisme, grippe ou typhoïde, via une API FastAPI. Projet académique, il ne remplace pas un avis médical.",
+                '<a class="feed-btn" href="https://github.com/jeynita/sensante" target="_blank" rel="noopener">Code source</a>'
+            )
         },
         {
-            theme: "ochre", kicker: "Projet 03 · Site dynamique",
-            image: { src: "images/site-actu-dynamique.jpg", alt: "Page d'accueil du Site Actu Dynamique" },
-            title: "Site Actu <em>Dynamique</em>",
-            text: "Un site d'actualité avec trois profils : visiteur, éditeur et administrateur.",
-            chips: ["PHP", "MySQL", "JavaScript"],
-            actions: [{ label: "Code source", href: "https://github.com/jeynita/Site_Actu_Dynamique", main: true }],
-            code: "https://github.com/jeynita/Site_Actu_Dynamique"
+            label: "Application Bibliothèque", theme: "afternoon", tone: "light",
+            repo: "https://github.com/jeynita/application-bibliotheque",
+            html: project(
+                "", "",
+                "Application Java · Gestion de bibliothèque", "Application Bibliothèque",
+                "Application Java de gestion de bibliothèque, réalisée à l'École Supérieure Polytechnique de Dakar.",
+                '<a class="feed-btn" href="https://github.com/jeynita/application-bibliotheque" target="_blank" rel="noopener">Code source</a>'
+            )
         },
         {
-            theme: "sand", kicker: "Projet 04 · Java",
-            title: "Application <em>Bibliothèque</em>",
-            text: "Une application Java de gestion de bibliothèque, réalisée à l'ESP.",
-            chips: ["Java"],
-            actions: [{ label: "Code source", href: "https://github.com/jeynita/application-bibliotheque", main: true }],
-            code: "https://github.com/jeynita/application-bibliotheque"
+            label: "Site Actu Dynamique", theme: "afternoon", tone: "light",
+            repo: "https://github.com/jeynita/Site_Actu_Dynamique",
+            html: project(
+                "images/site-actu-dynamique.jpg", "Page d'accueil du Site Actu Dynamique",
+                "Site web dynamique · PHP, MySQL", "Site Actu Dynamique",
+                "Site d'actualité avec trois profils (visiteur, éditeur, administrateur), sessions et requêtes préparées contre les injections SQL.",
+                '<a class="feed-btn" href="https://github.com/jeynita/Site_Actu_Dynamique" target="_blank" rel="noopener">Code source</a>'
+            )
         },
         {
-            theme: "clay", kicker: "Engagement", sticker: "Ensemble",
-            title: "Pas que du <em>code</em>",
-            text: "Hackathon du Musée des Civilisations Noires. Club Synapse de l'ESP, dont l'organisation du 60e anniversaire de l'école.",
-            chips: ["Hackathon", "Vie associative"]
+            label: "Engagement", theme: "sunset", tone: "light",
+            html: `
+                <p class="feed-kicker">Engagement</p>
+                <h2 class="feed-title">Au-delà du code</h2>
+                <ul class="feed-list">
+                    <li>
+                        <strong>Hackathon du Musée des Civilisations Noires</strong>
+                        <span>J'ai participé à un hackathon réalisé pour le MCN, à Dakar.</span>
+                    </li>
+                    <li>
+                        <strong>Club Synapse, ESP</strong>
+                        <span>Membre du club, j'ai participé à plusieurs événements, dont l'organisation du 60e anniversaire de l'école.</span>
+                    </li>
+                </ul>`
         },
         {
-            theme: "ink", kicker: "Fin du feed", sticker: "Écris-moi",
-            title: "Tu es arrivé(e) au <em>bout !</em>",
-            text: "Si mon profil t'intéresse, écris-moi. J'ai hâte de te lire !",
-            actions: [
-                { label: "Envoyer un e-mail", href: MAIL, main: true },
-                { label: "LinkedIn", href: "https://www.linkedin.com/in/dieynaba-balde-01b881343" },
-                { label: "Mon CV", href: "docs/cv-dieynaba-balde.pdf" }
-            ]
+            label: "Contact", theme: "night", tone: "dark",
+            html: `
+                <p class="feed-kicker">Tu es arrivé(e) au bout !</p>
+                <h2 class="feed-title">Travaillons ensemble</h2>
+                <p class="feed-text">Si mon profil t'intéresse, n'hésite pas à m'écrire. J'ai hâte de te lire !</p>
+                <div class="feed-links feed-links--stack">
+                    <a class="feed-btn feed-btn--primary" href="mailto:dieynababalde362@gmail.com">Envoyer un e-mail</a>
+                    <a class="feed-btn" href="docs/cv-dieynaba-balde.pdf" target="_blank" rel="noopener">Consulter mon CV</a>
+                    <a class="feed-btn" href="https://www.linkedin.com/in/dieynaba-balde-01b881343" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="feed-btn" href="https://github.com/jeynita" target="_blank" rel="noopener">GitHub</a>
+                </div>`
         }
     ];
 
-    /* ---------- Petits outils ---------- */
+    const THEMES = [...new Set(SCREENS.map((screen) => screen.theme))];
+    const COUNT = SCREENS.length;
 
-    const SVG = {
-        heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3 5 6.3 5c2 0 3.5 1.1 4.2 2.4h3C14.2 6.1 15.7 5 17.7 5 21 5 22.9 8.3 21.5 11.7 19.5 16.4 12 21 12 21z"/></svg>',
-        code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>',
-        share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>'
-    };
+    /* ---------- État ---------- */
 
-    function el(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text) node.textContent = text;
-        return node;
-    }
-
-    function setReveal(node, order) {
-        node.classList.add("reveal");
-        node.style.setProperty("--d", order);
-        return node;
-    }
-
-    /* ---------- Construction ---------- */
-
-    let dialog = null;
+    let overlay = null;
+    let frame = null;
     let scroller = null;
+    let screens = [];
     let bars = [];
-    let slideEls = [];
-    let active = 0;
+    let sky = [];
+    let counter = null;
+    let likeButton = null;
+    let codeButton = null;
+    let hint = null;
+    let toast = null;
+
+    let current = 0;
+    let isOpen = false;
+    let opener = null;
     let toastTimer = null;
+    let lastBurst = 0;
+    let inertElements = [];
+
     const liked = new Set();
 
-    function buildSlide(data, index) {
-        const slide = el("section", `feed-slide t-${data.theme}`);
-        slide.setAttribute("aria-label", `Écran ${index + 1} sur ${SLIDES.length}`);
-
-        slide.appendChild(el("span", "feed-num", String(index + 1).padStart(2, "0")));
-
-        const card = el("div", "feed-card");
-        let order = 0;
-        if (data.image) {
-            const img = el("img", `feed-image${data.image.portrait ? " is-portrait" : ""}`);
-            img.src = data.image.src;
-            img.alt = data.image.alt;
-            img.width = data.image.portrait ? 120 : 400;
-            img.height = data.image.portrait ? 120 : 150;
-            img.decoding = "async";
-            if (index > 1) img.loading = "lazy";
-            card.appendChild(setReveal(img, order++));
-        }
-
-        card.appendChild(setReveal(el("span", "feed-kicker", data.kicker), order++));
-
-        const title = el("h2", "feed-title");
-        title.innerHTML = data.title; // contenu statique défini dans ce fichier
-        if (data.lang) title.lang = data.lang;
-        card.appendChild(setReveal(title, order++));
-
-        card.appendChild(setReveal(el("p", "feed-text", data.text), order++));
-        if (data.note) card.appendChild(setReveal(el("p", "feed-note", data.note), order++));
-
-        if (data.chips) {
-            const list = el("ul", "feed-chips");
-            data.chips.forEach((chip) => list.appendChild(el("li", "", chip)));
-            card.appendChild(setReveal(list, order++));
-        }
-
-        if (data.actions) {
-            const row = el("div", "feed-cta-row");
-            data.actions.forEach((action) => {
-                const link = el("a", `feed-cta${action.main ? " is-main" : ""}`, action.label);
-                link.href = action.href;
-                if (!action.href.startsWith("mailto:")) {
-                    link.target = "_blank";
-                    link.rel = "noopener";
-                }
-                row.appendChild(link);
-            });
-            card.appendChild(setReveal(row, order++));
-        }
-
-        slide.appendChild(card);
-
-        if (data.sticker) slide.appendChild(el("span", "feed-sticker", data.sticker));
-
-        if (index === 0) slide.appendChild(el("span", "feed-swipe", "Glisse vers le haut ↑"));
-
-        slide.appendChild(buildRail(data, index));
-        return slide;
-    }
-
-    function buildRail(data, index) {
-        const rail = el("div", "feed-rail");
-
-        const like = el("button", "feed-like");
-        like.type = "button";
-        like.setAttribute("aria-label", "J'aime cet écran");
-        like.setAttribute("aria-pressed", "false");
-        like.innerHTML = SVG.heart;
-        like.addEventListener("click", () => toggleLike(index));
-        rail.appendChild(like);
-
-        if (data.code) {
-            const code = el("a");
-            code.href = data.code;
-            code.target = "_blank";
-            code.rel = "noopener";
-            code.setAttribute("aria-label", "Voir le code source");
-            code.innerHTML = SVG.code;
-            rail.appendChild(code);
-        }
-
-        const share = el("button");
-        share.type = "button";
-        share.setAttribute("aria-label", "Partager le portfolio");
-        share.innerHTML = SVG.share;
-        share.addEventListener("click", sharePortfolio);
-        rail.appendChild(share);
-
-        return rail;
-    }
+    /* ---------- Construction (au premier clic seulement) ---------- */
 
     function build() {
-        dialog = el("dialog", "feed-dialog");
-        dialog.setAttribute("aria-label", "Portfolio en mode feed");
+        overlay = document.createElement("div");
+        overlay.className = "feed";
+        overlay.hidden = true;
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-label", "Portfolio en mode swipe");
 
-        const phone = el("div", "feed-phone");
+        const skyLayers = THEMES.map((theme) => `<i data-theme="${theme}"></i>`).join("");
 
-        const top = el("div", "feed-top");
-        const progress = el("div", "feed-progress");
-        progress.setAttribute("aria-hidden", "true");
-        bars = SLIDES.map(() => progress.appendChild(el("i")));
+        const barButtons = SCREENS.map((screen, index) =>
+            `<button type="button" class="feed-bar" aria-label="Écran ${index + 1} sur ${COUNT} : ${screen.label}"></button>`
+        ).join("");
 
-        const quit = el("button", "feed-quit", "Quitter");
-        quit.type = "button";
-        quit.addEventListener("click", () => dialog.close());
+        const screenSections = SCREENS.map((screen, index) => `
+            <section class="feed-screen" data-tone="${screen.tone}" aria-label="${screen.label}">
+                <div class="feed-num" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
+                <div class="feed-card${screen.bare ? " feed-card--bare" : ""}">${screen.html}</div>
+            </section>`
+        ).join("");
 
-        top.append(progress, quit);
+        overlay.innerHTML = `
+            <div class="feed-frame" data-tone="light">
+                <div class="feed-sky" aria-hidden="true">${skyLayers}</div>
+                <div class="feed-sun" aria-hidden="true"></div>
 
-        scroller = el("div", "feed-scroller");
-        scroller.tabIndex = 0;
-        scroller.setAttribute("aria-label", "Écrans du portfolio, défile vers le bas");
+                <div class="feed-scroller" tabindex="-1">${screenSections}</div>
 
-        slideEls = SLIDES.map((data, i) => scroller.appendChild(buildSlide(data, i)));
+                <div class="feed-top">
+                    <div class="feed-bars">${barButtons}</div>
+                    <div class="feed-meta">
+                        <span class="feed-counter" aria-hidden="true"></span>
+                        <button type="button" class="feed-close">${ICONS.close}<span>Quitter</span></button>
+                    </div>
+                </div>
 
-        phone.append(scroller, top);
-        dialog.appendChild(phone);
-        document.body.appendChild(dialog);
+                <div class="feed-actions">
+                    <button type="button" class="feed-action feed-action--like" aria-pressed="false">
+                        <span class="feed-ico">${ICONS.heart}</span><span>J'aime</span>
+                    </button>
+                    <a class="feed-action feed-action--code" target="_blank" rel="noopener" aria-label="Voir le code source" hidden>
+                        <span class="feed-ico">${ICONS.code}</span><span>Code</span>
+                    </a>
+                    <button type="button" class="feed-action feed-action--share">
+                        <span class="feed-ico">${ICONS.share}</span><span>Partager</span>
+                    </button>
+                </div>
 
-        observeSlides();
-        bindGestures();
+                <p class="feed-hint" aria-hidden="true">${ICONS.arrow}<span>Glisse vers le haut</span></p>
+                <p class="feed-toast" role="status"></p>
+            </div>`;
 
-        dialog.addEventListener("keydown", onKey);
-        dialog.addEventListener("close", () => { document.body.style.overflow = ""; });
-        dialog.addEventListener("click", (event) => {
-            if (event.target === dialog) dialog.close();
-        });
-    }
+        document.body.appendChild(overlay);
 
-    /* ---------- Écran actif et barre de progression ---------- */
+        frame = overlay.querySelector(".feed-frame");
+        scroller = overlay.querySelector(".feed-scroller");
+        screens = Array.from(overlay.querySelectorAll(".feed-screen"));
+        bars = Array.from(overlay.querySelectorAll(".feed-bar"));
+        sky = Array.from(overlay.querySelectorAll(".feed-sky i"));
+        counter = overlay.querySelector(".feed-counter");
+        likeButton = overlay.querySelector(".feed-action--like");
+        codeButton = overlay.querySelector(".feed-action--code");
+        hint = overlay.querySelector(".feed-hint");
+        toast = overlay.querySelector(".feed-toast");
 
-    function observeSlides() {
-        const io = new IntersectionObserver((entries) => {
+        bars.forEach((bar, index) => bar.addEventListener("click", () => goTo(index)));
+
+        overlay.querySelector(".feed-close").addEventListener("click", close);
+        likeButton.addEventListener("click", () => toggleLike());
+        overlay.querySelector(".feed-action--share").addEventListener("click", share);
+
+        // L'écran visible à plus de 60 % devient l'écran actif.
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                active = slideEls.indexOf(entry.target);
-                slideEls.forEach((s, i) => s.classList.toggle("is-active", i === active));
-                bars.forEach((bar, i) => bar.classList.toggle("is-done", i <= active));
+                if (entry.isIntersecting) setActive(screens.indexOf(entry.target));
             });
         }, { root: scroller, threshold: 0.6 });
 
-        slideEls.forEach((slide) => io.observe(slide));
-    }
+        screens.forEach((screen) => observer.observe(screen));
 
-    /* ---------- J'aime, double tap et partage ---------- */
+        scroller.addEventListener("scroll", () => {
+            if (scroller.scrollTop > 20) hint.classList.add("is-gone");
+        }, { passive: true });
 
-    function setLike(index, value) {
-        if (value) liked.add(index); else liked.delete(index);
-        const button = slideEls[index].querySelector(".feed-like");
-        button.setAttribute("aria-pressed", String(value));
-    }
-
-    function toggleLike(index) {
-        setLike(index, !liked.has(index));
-    }
-
-    function burst(slide, x, y) {
-        const heart = el("span", "feed-burst");
-        heart.innerHTML = SVG.heart;
-        heart.style.left = `${x}px`;
-        heart.style.top = `${y}px`;
-        heart.addEventListener("animationend", () => heart.remove());
-        slide.appendChild(heart);
-    }
-
-    function bindGestures() {
-        let lastTap = { time: 0, x: 0, y: 0 };
+        // Double toucher (téléphone) ou double clic (ordinateur) : un cœur.
+        let lastTap = 0;
+        let lastX = 0;
+        let lastY = 0;
 
         scroller.addEventListener("pointerup", (event) => {
-            if (event.target.closest("a, button")) return;
+            if (event.pointerType === "mouse" || event.target.closest("a, button")) return;
 
-            const now = Date.now();
-            const close = Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 40;
+            const closeInTime = event.timeStamp - lastTap < 320;
+            const closeInSpace = Math.hypot(event.clientX - lastX, event.clientY - lastY) < 40;
 
-            if (now - lastTap.time < 300 && close) {
-                const slide = event.target.closest(".feed-slide");
-                if (!slide) return;
-                const rect = slide.getBoundingClientRect();
-                burst(slide, event.clientX - rect.left, event.clientY - rect.top);
-                setLike(slideEls.indexOf(slide), true);
-                lastTap.time = 0;
+            if (closeInTime && closeInSpace) {
+                burst(event.clientX, event.clientY);
+                toggleLike(true);
+                lastTap = 0;
             } else {
-                lastTap = { time: now, x: event.clientX, y: event.clientY };
+                lastTap = event.timeStamp;
+                lastX = event.clientX;
+                lastY = event.clientY;
             }
+        });
+
+        scroller.addEventListener("dblclick", (event) => {
+            if (event.target.closest("a, button")) return;
+            burst(event.clientX, event.clientY);
+            toggleLike(true);
         });
     }
 
-    function toast(message) {
-        const old = dialog.querySelector(".feed-toast");
-        if (old) old.remove();
-        clearTimeout(toastTimer);
+    /* ---------- Navigation ---------- */
 
-        const note = el("div", "feed-toast", message);
-        note.setAttribute("role", "status");
-        dialog.querySelector(".feed-phone").appendChild(note);
-        toastTimer = setTimeout(() => note.remove(), 2200);
+    function goTo(index) {
+        const target = screens[Math.max(0, Math.min(COUNT - 1, index))];
+
+        scroller.scrollTo({
+            top: target.offsetTop,
+            behavior: reduceMotion ? "auto" : "smooth"
+        });
     }
 
-    async function sharePortfolio() {
+    function setActive(index) {
+        if (index < 0) return;
+
+        current = index;
+
+        const screen = SCREENS[index];
+
+        screens.forEach((element, i) => element.classList.toggle("is-active", i === index));
+
+        bars.forEach((bar, i) => {
+            bar.classList.toggle("is-done", i <= index);
+            bar.toggleAttribute("aria-current", i === index);
+        });
+
+        sky.forEach((layer) => layer.classList.toggle("is-on", layer.dataset.theme === screen.theme));
+
+        frame.dataset.tone = screen.tone;
+        frame.style.setProperty("--p", COUNT > 1 ? index / (COUNT - 1) : 0);
+        counter.textContent = `${index + 1} / ${COUNT}`;
+
+        if (screen.repo) {
+            codeButton.href = screen.repo;
+            codeButton.hidden = false;
+        } else {
+            codeButton.hidden = true;
+        }
+
+        updateLike();
+    }
+
+    /* ---------- Cœur, partage ---------- */
+
+    function updateLike() {
+        const isLiked = liked.has(current);
+
+        likeButton.classList.toggle("is-liked", isLiked);
+        likeButton.setAttribute("aria-pressed", String(isLiked));
+    }
+
+    function toggleLike(forceOn = false) {
+        if (forceOn) {
+            liked.add(current);
+        } else if (liked.has(current)) {
+            liked.delete(current);
+        } else {
+            liked.add(current);
+        }
+
+        updateLike();
+    }
+
+    function burst(clientX, clientY) {
+        if (reduceMotion || Date.now() - lastBurst < 400) return;
+
+        lastBurst = Date.now();
+
+        const rect = frame.getBoundingClientRect();
+        const heart = document.createElement("span");
+
+        heart.className = "feed-burst";
+        heart.innerHTML = ICONS.heart;
+        heart.style.left = `${clientX - rect.left}px`;
+        heart.style.top = `${clientY - rect.top}px`;
+
+        frame.appendChild(heart);
+
+        heart.addEventListener("animationend", () => heart.remove());
+        setTimeout(() => heart.remove(), 1200);
+    }
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+    }
+
+    async function share() {
         const data = {
             title: "Portfolio de Dieynaba Baldé",
-            text: "Dalal ak jàmm ! Le portfolio de Dieynaba Baldé, étudiante en informatique à Dakar.",
-            url: SITE_URL
+            text: "Dalal ak jàmm ! Découvre mon portfolio.",
+            url: location.href.split("#")[0]
         };
 
-        try {
-            if (navigator.share) {
+        if (navigator.share) {
+            try {
                 await navigator.share(data);
-            } else {
-                await navigator.clipboard.writeText(SITE_URL);
-                toast("Lien copié !");
+                return;
+            } catch (error) {
+                if (error.name === "AbortError") return;
             }
+        }
+
+        try {
+            await navigator.clipboard.writeText(data.url);
+            showToast("Lien copié");
         } catch (error) {
-            // Partage annulé : rien à faire.
+            showToast(data.url);
         }
     }
 
-    /* ---------- Clavier ---------- */
+    /* ---------- Ouverture et fermeture ---------- */
 
-    function onKey(event) {
-        const keys = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
-        const step = keys[event.key];
-        if (!step) return;
+    function open(trigger) {
+        if (isOpen) return;
 
-        event.preventDefault();
-        const next = Math.min(Math.max(active + step, 0), SLIDES.length - 1);
-        slideEls[next].scrollIntoView({ block: "start" });
-    }
+        if (!overlay) build();
 
-    /* ---------- Ouverture ---------- */
+        opener = trigger || null;
+        isOpen = true;
 
-    function open() {
-        if (!dialog) build();
+        // Le reste de la page devient inaccessible au clavier et aux lecteurs d'écran.
+        inertElements = Array.from(document.body.children).filter((element) =>
+            element !== overlay && !element.inert
+        );
+        inertElements.forEach((element) => { element.inert = true; });
 
-        dialog.showModal();
+        overlay.hidden = false;
+        overlay.classList.add("is-open");
         document.body.style.overflow = "hidden";
 
-        scroller.scrollTop = 0;
-        slideEls.forEach((s, i) => s.classList.toggle("is-active", i === 0));
-        bars.forEach((bar, i) => bar.classList.toggle("is-done", i === 0));
-        active = 0;
-        scroller.focus({ preventScroll: true });
+        scroller.scrollTop = current * scroller.clientHeight;
+        setActive(current);
+
+        overlay.querySelector(".feed-close").focus({ preventScroll: true });
+
+        updateFab();
     }
 
-    triggers.forEach((trigger) => trigger.addEventListener("click", open));
+    function close() {
+        if (!isOpen) return;
 
-    /* ---------- Bouton fixe sur l'écran ---------- */
-    // Reste visible pendant tout le défilement ; il se cache tant que le bouton de l'accueil est visible.
+        isOpen = false;
 
-    const heroButton = triggers[0];
-    const floating = el("button", "btn btn-feed feed-float", heroButton.textContent.trim() || "Découvrir en swipe");
-    floating.type = "button";
-    floating.classList.add("is-hidden");
-    floating.addEventListener("click", open);
-    document.body.appendChild(floating);
+        overlay.classList.remove("is-open");
+        overlay.hidden = true;
+        document.body.style.overflow = "";
 
-    if ("IntersectionObserver" in window) {
+        inertElements.forEach((element) => { element.inert = false; });
+        inertElements = [];
+
+        if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+
+        updateFab();
+    }
+
+    document.addEventListener("keydown", (event) => {
+        if (!isOpen) return;
+
+        switch (event.key) {
+            case "Escape":
+                close();
+                break;
+            case "ArrowDown":
+            case "PageDown":
+                event.preventDefault();
+                goTo(current + 1);
+                break;
+            case "ArrowUp":
+            case "PageUp":
+                event.preventDefault();
+                goTo(current - 1);
+                break;
+            default:
+        }
+    });
+
+    /* ---------- Boutons d'ouverture ---------- */
+
+    const triggers = document.querySelectorAll("[data-feed-open]");
+
+    triggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => open(trigger));
+    });
+
+    /* ---------- Bouton fixe « Découvrir en swipe » ---------- */
+
+    const fab = document.createElement("button");
+    fab.type = "button";
+    fab.className = "feed-fab";
+    fab.textContent = "Découvrir en swipe";
+    document.body.appendChild(fab);
+
+    fab.addEventListener("click", () => open(fab));
+
+    let heroVisible = true;
+    let contactVisible = false;
+
+    function updateFab() {
+        fab.classList.toggle("is-visible", !isOpen && !heroVisible && !contactVisible);
+    }
+
+    // Caché tant que le bouton de l'accueil est visible, et près de la section Contact.
+    const heroTrigger = document.querySelector(".hero [data-feed-open]");
+    const contactSection = document.getElementById("contact");
+
+    if (heroTrigger) {
         new IntersectionObserver(([entry]) => {
-            floating.classList.toggle("is-hidden", entry.isIntersecting);
-        }, { threshold: 0.5 }).observe(heroButton);
+            heroVisible = entry.isIntersecting;
+            updateFab();
+        }).observe(heroTrigger);
     } else {
-        floating.classList.remove("is-hidden");
+        heroVisible = false;
+        updateFab();
+    }
+
+    if (contactSection) {
+        new IntersectionObserver(([entry]) => {
+            contactVisible = entry.isIntersecting;
+            updateFab();
+        }, { threshold: 0.15 }).observe(contactSection);
     }
 })();
