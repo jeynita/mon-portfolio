@@ -1,6 +1,6 @@
-/* 
+/*
     Mon PORTFOLIO en mode
-    Une journée à Dakar  : sable, indigo, terre cuite.
+    Une journée à Dakar : sable, indigo, terre cuite.
  */
 
 :root {
@@ -9,21 +9,38 @@
     --paper: #FBF6EC;
     --ink: #1F2A44;
     --text: #4A4F63;
-    --muted: #7B7A80;
+    /* Gris secondaire : contraste supérieur à 4,5:1 sur le sable */
+    --muted: #5F5E66;
     --clay: #C0592F;
     --clay-dark: #A24826;
     --ochre: #E3AE55;
     --sea: #4F8A8B;
     --line: rgba(31, 42, 68, 0.12);
 
+    /* Boutons terre cuite : texte clair à 5,6:1 (4,1:1 avec le ton d'origine) */
+    --clay-btn: #A24826;
+    --clay-btn-hover: #8E3D1F;
+
     --display: "Fraunces", Georgia, serif;
     --body: "DM Sans", system-ui, sans-serif;
+
+    /* Rayons, ombres et mouvement : un seul endroit pour tout régler */
+    --radius-sm: 14px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-xl: 28px;
+    --shadow-soft: 0 24px 50px -26px rgba(80, 50, 20, 0.35);
+    --shadow-lift: 0 30px 60px -24px rgba(80, 50, 20, 0.45);
+    --shadow-pop: 0 18px 36px -20px rgba(60, 40, 20, 0.4);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Ciel et soleil (animés par le scroll) */
     --sky-top: rgb(250, 236, 214);
     --sky-bottom: rgb(243, 234, 219);
     --sun-a: rgb(255, 238, 178);
     --sun-b: rgb(240, 165, 80);
+
+    color-scheme: light;
 }
 
 * {
@@ -35,17 +52,24 @@
 html {
     background: var(--sand);
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     color: var(--text);
     font-family: var(--body);
     line-height: 1.65;
     overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-
+::selection {
+    background: var(--ochre);
+    color: var(--ink);
+}
 
 /* Grain de papier */
 body::after {
@@ -70,6 +94,17 @@ a {
     color: inherit;
 }
 
+/* Anneau de focus visible partout au clavier */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--clay-dark);
+    outline-offset: 3px;
+}
+
+img {
+    max-width: 100%;
+}
+
 /*  Décor fixe : ciel, soleil, baobab  */
 
 .sky {
@@ -88,7 +123,10 @@ a {
     aspect-ratio: 1;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 32%, var(--sun-a), var(--sun-b) 70%);
-    box-shadow: 0 0 120px 40px rgba(240, 165, 80, 0.25);
+    /* Halo en deux couches : proche et diffus, comme la lumière du soir */
+    box-shadow:
+        0 0 60px 14px rgba(240, 165, 80, 0.28),
+        0 0 160px 60px rgba(240, 165, 80, 0.16);
 }
 
 .horizon {
@@ -155,7 +193,7 @@ a {
     margin-left: 6px;
     padding: 0 11px 2px;
     border-radius: 999px;
-    background: var(--clay);
+    background: var(--clay-dark);
     color: var(--paper);
     font-style: italic;
     font-weight: 600;
@@ -169,6 +207,9 @@ a {
 
 .nav a {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 8px 14px;
     color: var(--ink);
     font-size: 0.9rem;
@@ -181,16 +222,17 @@ a {
     position: absolute;
     left: 14px;
     right: 14px;
-    bottom: 4px;
+    bottom: 6px;
     height: 2px;
     border-radius: 2px;
     background: var(--clay);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s var(--ease);
 }
 
-.nav a:hover::after {
+.nav a:hover::after,
+.nav a:focus-visible::after {
     transform: scaleX(1);
 }
 
@@ -209,17 +251,33 @@ a {
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s var(--ease), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary {
-    background: var(--clay);
+    border-color: var(--clay-btn);
+    background: var(--clay-btn);
     color: var(--paper);
-    box-shadow: 0 10px 24px -10px rgba(192, 89, 47, 0.7);
+    box-shadow: 0 10px 24px -10px rgba(162, 72, 38, 0.75);
 }
 
 .btn-primary:hover {
-    background: var(--clay-dark);
+    border-color: var(--clay-btn-hover);
+    background: var(--clay-btn-hover);
+}
+
+.tour .tour-next {
+    border-color: var(--clay-btn);
+    background: var(--clay-btn);
+}
+
+.tour .tour-next:hover {
+    border-color: var(--clay-btn-hover);
+    background: var(--clay-btn-hover);
+}
+
+.btn[data-cv-open] {
+    cursor: pointer;
 }
 
 .btn-secondary {
@@ -291,14 +349,21 @@ h2 {
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.5px;
+    text-wrap: balance;
 }
 
 h3 {
     margin-bottom: 10px;
     color: var(--ink);
     font-family: var(--display);
-    font-size: 1.6rem;
+    font-size: clamp(1.35rem, 3vw, 1.6rem);
     font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
 }
 
 .lead {
@@ -309,9 +374,6 @@ h3 {
 }
 
 /*  Accueil  */
-.hero h1 {
-    font-size: clamp(3.4rem, 11vw, 6.2rem);
-}
 
 .hero {
     display: grid;
@@ -320,6 +382,13 @@ h3 {
     gap: 40px;
     padding: 50px 0 40px;
     scroll-margin-top: 90px;
+}
+
+@media (min-width: 761px) {
+    .hero {
+        min-height: calc(100vh - 110px);
+        min-height: calc(100svh - 110px);
+    }
 }
 
 .eyebrow {
@@ -344,11 +413,16 @@ h1 {
     letter-spacing: -1.5px;
 }
 
+.hero h1 {
+    font-size: clamp(3.4rem, 11vw, 6.2rem);
+    text-wrap: balance;
+}
+
 h1 .w {
     display: inline-block;
 }
 
-/* Souligné qui se dessine sous « marchent. » */
+/* Souligné qui se dessine sous le mot en italique */
 h1 .hl {
     position: relative;
     display: inline-block;
@@ -401,7 +475,7 @@ h1 .hl::after {
     margin-right: 10px;
     border-radius: 50%;
     background: var(--ochre);
-    animation: pulse 2.4s ease-in-out infinite;
+    animation: pulse 2.4s ease-in-out 3;
 }
 
 @keyframes pulse {
@@ -423,9 +497,9 @@ h1 .hl::after {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    min-height: 260px;
+    min-height: 340px;
     padding: 30px 20px;
-    border-radius: 28px 28px 120px 120px;
+    border-radius: var(--radius-xl) var(--radius-xl) 120px 120px;
     background: linear-gradient(180deg, #2A3553, #1F2A44);
     box-shadow: 0 30px 50px -22px rgba(31, 42, 68, 0.6), inset 0 -10px 0 rgba(0, 0, 0, 0.15);
 }
@@ -445,7 +519,7 @@ h1 .hl::after {
 }
 
 .word-coral {
-    background: var(--clay);
+    background: var(--clay-dark);
     color: var(--paper);
     rotate: 3deg;
 }
@@ -503,7 +577,7 @@ h1 .hl::after {
     font-style: normal;
 }
 
-/*  Projets  */
+/*  Projets : deux colonnes sur ordinateur, une sur téléphone  */
 
 .cards {
     display: grid;
@@ -511,17 +585,20 @@ h1 .hl::after {
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
     padding: 30px;
     border: 1px solid var(--line);
-    border-radius: 28px;
+    border-radius: var(--radius-xl);
     background: rgba(251, 246, 236, 0.88);
-    box-shadow: 0 24px 50px -26px rgba(80, 50, 20, 0.35);
-    transition: box-shadow 0.3s ease, translate 0.3s ease;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.3s var(--ease), translate 0.3s var(--ease);
 }
 
-.card:hover {
+.card:hover,
+.card:focus-within {
     translate: 0 -4px;
-    box-shadow: 0 30px 60px -24px rgba(80, 50, 20, 0.45);
+    box-shadow: var(--shadow-lift);
 }
 
 .card > p:not(.card-tag) {
@@ -529,8 +606,12 @@ h1 .hl::after {
     color: var(--text);
 }
 
+.card > p + p {
+    margin-top: 8px;
+}
+
 .card-tag {
-    display: inline-block;
+    align-self: flex-start;
     margin-bottom: 12px;
     padding: 4px 14px;
     border-radius: 999px;
@@ -541,7 +622,15 @@ h1 .hl::after {
     letter-spacing: 0.5px;
 }
 
-.card-links,
+/* Les boutons restent alignés en bas, même si une carte est plus courte */
+.card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 22px;
+}
+
 .contact-links {
     display: flex;
     flex-wrap: wrap;
@@ -549,16 +638,16 @@ h1 .hl::after {
     margin-top: 22px;
 }
 
-
 /*  Capture d'écran d'un projet  */
 
 .card-shot {
     position: relative;
     display: block;
+    flex-shrink: 0;
     margin-bottom: 24px;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: var(--radius-md);
     background: var(--sand-2);
     box-shadow: 0 18px 36px -22px rgba(60, 40, 20, 0.5);
 }
@@ -616,18 +705,6 @@ h1 .hl::after {
     outline-offset: 3px;
 }
 
-@media (max-width: 760px) {
-    .card-shot img {
-        height: 210px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .card-shot img {
-        transition: none;
-    }
-}
-
 /*  À propos  */
 
 .about-grid {
@@ -663,7 +740,7 @@ h1 .hl::after {
     position: relative;
     padding: 16px 20px;
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: var(--radius-md);
     background: rgba(251, 246, 236, 0.88);
 }
 
@@ -749,17 +826,17 @@ h1 .hl::after {
     background: var(--paper);
     color: var(--ink);
     font-weight: 600;
-    transition: translate 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    transition: translate 0.2s var(--ease), background-color 0.2s ease, color 0.2s ease;
 }
 
 .skills li:nth-child(4n + 1) { background: var(--ochre); border-color: transparent; }
-.skills li:nth-child(4n + 3) { background: var(--clay); border-color: transparent; color: var(--paper); }
+.skills li:nth-child(4n + 3) { background: var(--clay-dark); border-color: transparent; color: var(--paper); }
 
 .skills li:hover {
     translate: 0 -3px;
 }
 
-/*  Contact (la nuit tombe)  */
+/*  Contact (la nuit tombe, les étoiles apparaissent)  */
 
 #contact {
     position: relative;
@@ -767,7 +844,16 @@ h1 .hl::after {
     padding: 56px 6% 60px;
     overflow: hidden;
     border-radius: 36px;
-    background: var(--ink);
+    background-color: var(--ink);
+    background-image:
+        radial-gradient(2px 2px at 12% 16%, rgba(251, 246, 236, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 28% 36%, rgba(251, 246, 236, 0.6), transparent),
+        radial-gradient(2px 2px at 46% 12%, rgba(251, 246, 236, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 63% 28%, rgba(251, 246, 236, 0.55), transparent),
+        radial-gradient(2px 2px at 78% 10%, rgba(251, 246, 236, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 90% 40%, rgba(251, 246, 236, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 8% 62%, rgba(251, 246, 236, 0.45), transparent),
+        radial-gradient(2px 2px at 54% 52%, rgba(251, 246, 236, 0.5), transparent);
     color: var(--sand);
 }
 
@@ -805,6 +891,18 @@ h1 .hl::after {
     color: rgba(243, 234, 219, 0.85);
 }
 
+#contact .btn-primary {
+    border-color: var(--ochre);
+    background: var(--ochre);
+    color: var(--ink);
+    box-shadow: 0 10px 24px -10px rgba(227, 174, 85, 0.6);
+}
+
+#contact .btn-primary:hover {
+    border-color: var(--paper);
+    background: var(--paper);
+}
+
 #contact .btn-secondary {
     border-color: rgba(251, 246, 236, 0.7);
     color: var(--paper);
@@ -815,18 +913,41 @@ h1 .hl::after {
     color: var(--ink);
 }
 
+#contact .btn:focus-visible {
+    outline-color: var(--ochre);
+}
+
 /*  Pied de page  */
 
 .footer {
     margin-top: 60px;
-    padding: 28px 6%;
+    padding: 0 6% 28px;
     text-align: center;
-    color: var(--muted);
+    color: var(--ink);
     font-size: 0.86rem;
     font-weight: 500;
 }
 
-/* 
+.footer .tour-replay {
+    color: var(--ink);
+}
+
+.footer .tour-replay:hover {
+    color: var(--clay-dark);
+}
+
+/* Le motif bogolan referme la page, comme il l'ouvre à chaque section */
+.footer::before {
+    content: "";
+    display: block;
+    max-width: 960px;
+    height: 16px;
+    margin: 0 auto 22px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='16'><path d='M0 12 L12 4 L24 12 L36 4 L48 12' fill='none' stroke='%231F2A44' stroke-width='2'/><circle cx='24' cy='3' r='1.8' fill='%23C0592F'/></svg>") repeat-x center;
+    opacity: 0.35;
+}
+
+/*
     SALADIER INTERACTIF
  */
 
@@ -846,7 +967,7 @@ h1 .hl::after {
 button.word {
     border: 0;
     cursor: pointer;
-    transition: opacity 0.2s ease, scale 0.2s ease;
+    transition: opacity 0.2s ease, scale 0.2s var(--ease);
 }
 
 button.word.word-navy {
@@ -877,13 +998,13 @@ button.word.is-active {
     border: 1px solid var(--line);
     border-radius: 22px;
     background: var(--paper);
-    box-shadow: 0 18px 36px -20px rgba(60, 40, 20, 0.4);
+    box-shadow: var(--shadow-pop);
     animation: drawPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .draw-skill {
     margin-bottom: 6px;
-    color: var(--clay);
+    color: var(--clay-dark);
     font-family: var(--display);
     font-size: 1.5rem;
     font-weight: 700;
@@ -906,7 +1027,7 @@ button.word.is-active {
     }
 }
 
-/* 
+/*
     SALADIER PHYSIQUE (Matter.js)
  */
 
@@ -928,7 +1049,7 @@ button.word.is-active {
     transition: opacity 0.2s ease, scale 0.2s ease;
 }
 
-/* 
+/*
     TRANSITION « LIVRE » (GSAP)
  */
 
@@ -1018,7 +1139,7 @@ button.word.is-active {
 }
 
 .book__title {
-    color: var(--clay);
+    color: var(--clay-dark);
     font-family: var(--display);
     font-size: clamp(1.8rem, 5vw, 2.8rem);
     font-style: italic;
@@ -1033,6 +1154,18 @@ button.word.is-active {
     font-family: var(--display);
     font-size: 0.9rem;
     font-style: italic;
+}
+
+/*  Écrans larges : projets en deux colonnes  */
+
+@media (min-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-shot img {
+        height: clamp(180px, 19vw, 230px);
+    }
 }
 
 /*  Mobile  */
@@ -1052,8 +1185,12 @@ button.word.is-active {
         width: min(46vw, 260px);
     }
 
+    .horizon {
+        width: min(60vw, 300px);
+    }
+
     .saladier {
-        min-height: 200px;
+        min-height: 300px;
     }
 
     .saladier.is-physics {
@@ -1068,8 +1205,26 @@ button.word.is-active {
         padding: 22px;
     }
 
+    .card-shot img {
+        height: 210px;
+    }
+
+    /* Boutons : pleine largeur, ou côte à côte quand il y a la place */
     .btn {
         width: 100%;
+    }
+
+    .hero-actions,
+    .card-links,
+    .contact-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    .hero-actions .btn:first-child,
+    .contact-links .btn:first-child {
+        grid-column: 1 / -1;
     }
 
     .about-grid {
@@ -1099,7 +1254,8 @@ button.word.is-active {
     .skills li,
     .card,
     .nav a::after,
-    button.word {
+    button.word,
+    .card-shot img {
         transition: none;
     }
 
@@ -1114,56 +1270,125 @@ button.word.is-active {
     }
 }
 
+/*
+    PROJETS : DÉFILEMENT « SCRUB »
+    Ordinateur : section figée, cartes qui défilent avec le scroll (projects-scrub.js).
+    Téléphone : carrousel à glisser. La grille reste le plan B.
+ */
 
-/* =========================================
-   VIE ASSOCIATIVE ET ÉVÉNEMENTS
-========================================= */
-
-.events-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
+#projets.scrub-on {
+    padding-top: 0;
+    padding-bottom: 12px;
 }
 
-.event {
-    padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: rgba(251, 246, 236, 0.88);
-    box-shadow: 0 24px 50px -30px rgba(80, 50, 20, 0.35);
-    transition: translate 0.3s ease;
+#projets.scrub-on::before {
+    display: none;
 }
 
-.event:hover {
-    translate: 0 -4px;
+#projets.scrub-on .section-label {
+    margin-bottom: 8px;
 }
 
-.event-date {
-    display: inline-block;
-    margin-bottom: 10px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: var(--sand-2);
+#projets.scrub-on h2 {
+    margin-bottom: 12px;
+}
+
+.scrub-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 16px;
+}
+
+.scrub-count {
+    min-width: 64px;
     color: var(--clay-dark);
-    font-size: 0.76rem;
+    font-family: var(--display);
+    font-size: 0.95rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
 }
 
-.event h3 {
-    font-size: 1.25rem;
+.scrub-bar {
+    flex: 0 1 220px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--line);
 }
 
-.event p + p {
-    margin-top: 8px;
+.scrub-bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--ochre), var(--clay));
+    transform: scaleX(0);
+    transform-origin: left;
 }
 
-.event strong {
-    color: var(--ink);
+#projets.scrub-on .cards {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 22px;
+    width: max-content;
+    will-change: transform;
+}
+
+#projets.scrub-on .card {
+    flex: 0 0 clamp(320px, 31vw, 400px);
+    padding: 22px;
+    opacity: 0.55;
+    scale: 0.96;
+    transition: opacity 0.4s var(--ease), scale 0.4s var(--ease), box-shadow 0.3s var(--ease), translate 0.3s var(--ease);
+}
+
+#projets.scrub-on .card.is-current {
+    opacity: 1;
+    scale: 1;
+}
+
+#projets.scrub-on .card-shot {
+    margin-bottom: 16px;
+}
+
+#projets.scrub-on .card-shot img {
+    height: clamp(110px, 17vh, 180px);
+}
+
+#projets.scrub-on .card h3 {
+    font-size: 1.35rem;
+}
+
+#projets.scrub-on .card p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+    #projets .cards {
+        display: flex;
+        gap: 14px;
+        margin: 0 -6vw;
+        padding: 4px 6vw 22px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-padding-inline: 6vw;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #projets .cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    #projets .card {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .event {
+    #projets.scrub-on .card {
         transition: none;
     }
 }
