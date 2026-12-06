@@ -3,6 +3,10 @@
    Les pages du PDF sont dessinées avec PDF.js : l'aperçu
    fonctionne aussi sur Android, où un PDF dans un onglet
    se télécharge directement au lieu de s'afficher.
+
+   PDF.js n'est plus chargé avec la page : il est téléchargé
+   seulement quand le visiteur veut voir le CV (ou s'apprête
+   à cliquer), ce qui allège le premier affichage.
 ========================================= */
 
 (() => {
@@ -10,11 +14,35 @@
 
     const PDF_URL = "docs/cv-dieynaba-balde.pdf";
     const DOWNLOAD_NAME = "CV-Dieynaba-Balde.pdf";
+    const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
     const WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
     const triggers = document.querySelectorAll("[data-cv-open]");
 
     if (!triggers.length || typeof HTMLDialogElement === "undefined") return;
+
+    /* ---------- Chargement de PDF.js à la demande ---------- */
+
+    let pdfjsPromise = null;
+
+    function loadPdfJs() {
+        if (window.pdfjsLib) return Promise.resolve();
+
+        if (!pdfjsPromise) {
+            pdfjsPromise = new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = PDFJS_URL;
+                script.onload = resolve;
+                script.onerror = () => {
+                    pdfjsPromise = null; // permet de réessayer au prochain clic
+                    reject(new Error("PDF.js n'a pas pu être chargé"));
+                };
+                document.head.appendChild(script);
+            });
+        }
+
+        return pdfjsPromise;
+    }
 
     /* ---------- Fenêtre d'aperçu ---------- */
 
@@ -86,6 +114,8 @@
         showStatus("Chargement du CV...");
 
         try {
+            await loadPdfJs();
+
             pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER_URL;
 
             const pdf = await pdfjsLib.getDocument(PDF_URL).promise;
@@ -132,10 +162,15 @@
     }
 
     triggers.forEach((trigger) => {
-        trigger.addEventListener("click", (event) => {
-            // Sans PDF.js, le lien s'ouvre normalement dans un nouvel onglet.
-            if (typeof pdfjsLib === "undefined") return;
+        // Préchargement discret : dès que le doigt ou la souris s'approche du bouton.
+        const warmUp = () => { loadPdfJs().catch(() => {}); };
 
+        trigger.addEventListener("pointerenter", warmUp, { once: true });
+        trigger.addEventListener("touchstart", warmUp, { once: true, passive: true });
+        trigger.addEventListener("focus", warmUp, { once: true });
+
+        trigger.addEventListener("click", (event) => {
+            // Si PDF.js ne se charge pas, la fenêtre propose d'ouvrir le PDF dans un onglet.
             event.preventDefault();
             openDialog();
         });

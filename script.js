@@ -163,7 +163,21 @@ function initHeroAnimation() {
 
 /* 
     SALADIER PHYSIQUE (Matter.js)
+    Matter.js n'est plus chargé avec la page : il est téléchargé
+    après l'affichage initial (voir « Initialisation » plus bas).
  */
+
+const MATTER_URL = "https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js";
+
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Chargement impossible : ${src}`));
+        document.head.appendChild(script);
+    });
+}
 
 function initBowlPhysics() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -261,9 +275,9 @@ function initBowlPhysics() {
         item.el.style.visibility = "visible";
     }
 
-    // Les mots tombent un par un, après l'animation du titre.
+    // Les mots tombent un par un.
     items.forEach((item, i) => {
-        setTimeout(() => dropWord(item), 1500 + i * 220);
+        setTimeout(() => dropWord(item), 300 + i * 220);
     });
 
     // Affiche chaque mot à la position de son corps physique.
@@ -315,6 +329,30 @@ function initBowlPhysics() {
             Runner.stop(runner);
         }
     }).observe(saladier);
+}
+
+// Télécharge Matter.js seulement quand la page est affichée et le navigateur au repos.
+function startBowlPhysics() {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!saladier || reduceMotion) return;
+
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    const pageLoaded = document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+
+    Promise.all([fontsReady, pageLoaded]).then(() => {
+        const whenIdle = window.requestIdleCallback
+            ? (fn) => window.requestIdleCallback(fn, { timeout: 2000 })
+            : (fn) => setTimeout(fn, 300);
+
+        whenIdle(() => {
+            loadScript(MATTER_URL)
+                .then(() => safely(initBowlPhysics))
+                .catch((error) => console.error("Saladier statique (Matter.js indisponible)", error));
+        });
+    });
 }
 
 /* 
@@ -380,7 +418,7 @@ function initPageTurn() {
     const leaf = book.querySelector(".book__leaf");
     const numEl = document.getElementById("book-num");
     const titleEl = document.getElementById("book-title");
-    const order = ["accueil", "projets", "a-propos", "competences", "contact"];
+        const order = ["accueil", "projets", "a-propos", "engagement", "competences", "contact"];
 
     function resetBook() {
         gsap.set(left, { xPercent: -100 });
@@ -626,10 +664,9 @@ safely(() => {
         throw error;
     }
 });
-
-// Le saladier attend le chargement des polices, sinon les mots sont mesurés trop petits.
-(document.fonts ? document.fonts.ready : Promise.resolve())
-    .then(() => safely(initBowlPhysics));
+    const order = ["accueil", "projets", "a-propos", "engagement", "competences", "contact"];
+// Le saladier physique démarre après l'affichage : Matter.js est téléchargé à ce moment-là.
+safely(startBowlPhysics);
 
 safely(initPortrait);
 safely(initPageTurn);
