@@ -1,0 +1,47 @@
+/* Refonte, lot 1 : typographie et accueil */
+body { font-family: var(--body); line-height: 1.7; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.015em; }
+h3 { font-weight: 700; line-height: 1.15; }
+
+.logo { font-size: 1.5rem; }
+
+.hero .eyebrow { font: 600 0.82rem/1.5 var(--body); letter-spacing: 0.08em; }
+
+.hero h1 {
+    font-size: clamp(4.2rem, 11vw, 9.5rem);
+    font-weight: 600;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.3em;
+}
+.hero h1 .hl { display: block; font-style: italic; font-weight: 500; padding-left: 0.7em; }
+
+.hero-description { max-width: 46ch; font-size: 1.05rem; }
+
+.hero-actions { align-items: center; column-gap: 14px; }
+.hero-actions [data-cv-open],
+.hero-actions .btn-feed {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 10px 2px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--clay);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-underline-offset 0.3s var(--ease), color 0.3s;
+}
+.hero-actions [data-cv-open]:hover,
+.hero-actions .btn-feed:hover { text-underline-offset: 10px; color: var(--clay-dark); }
+
+@media (min-width: 900px) {
+    .saladier-wrap { transform: translateY(36px); }
+}
+
+@media (max-width: 760px) {
+    .hero h1 { font-size: clamp(3.8rem, 21vw, 6rem); }
+    .hero h1 .hl { padding-left: 0.35em; }
+}

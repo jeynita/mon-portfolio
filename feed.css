@@ -36,7 +36,7 @@
     min-height: 48px;
     padding: 0 22px;
     border-radius: 999px;
-    font: 700 0.92rem "DM Sans", system-ui, sans-serif;
+    font: 700 0.92rem "Manrope", system-ui, sans-serif;
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
@@ -62,7 +62,7 @@
     inset: 0;
     z-index: 3000;
     background: #12182A;
-    font-family: "DM Sans", system-ui, sans-serif;
+    font-family: "Manrope", system-ui, sans-serif;
 }
 
 .feed [hidden],
@@ -248,7 +248,7 @@
     left: 10px;
     top: 74px;
     z-index: 0;
-    font: 700 clamp(6rem, 34vw, 9.5rem) / 1 "Fraunces", Georgia, serif;
+    font: 700 clamp(6rem, 34vw, 9.5rem) / 1 "Cormorant Garamond", Georgia, serif;
     color: var(--f-ink);
     opacity: 0.07;
     pointer-events: none;
@@ -334,7 +334,7 @@
 
 .feed-title {
     margin: 0 0 12px;
-    font: 700 clamp(2rem, 9.5vw, 2.8rem) / 1.05 "Fraunces", Georgia, serif;
+    font: 700 clamp(2rem, 9.5vw, 2.8rem) / 1.05 "Cormorant Garamond", Georgia, serif;
     text-wrap: balance;
 }
 
@@ -422,7 +422,7 @@
     border-radius: 999px;
     background: var(--f-paper);
     color: var(--f-ink);
-    font: 700 0.88rem "DM Sans", system-ui, sans-serif;
+    font: 700 0.88rem "Manrope", system-ui, sans-serif;
     cursor: pointer;
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, color 0.2s ease;
 }
@@ -458,7 +458,7 @@
 .feed-draw strong {
     display: block;
     margin-bottom: 4px;
-    font: 700 1.2rem "Fraunces", Georgia, serif;
+    font: 700 1.2rem "Cormorant Garamond", Georgia, serif;
 }
 
 .feed-draw span {
@@ -594,7 +594,7 @@
     border-radius: 999px;
     background: transparent;
     color: var(--f-ink);
-    font: 700 0.92rem "DM Sans", system-ui, sans-serif;
+    font: 700 0.92rem "Manrope", system-ui, sans-serif;
     text-decoration: none;
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
 }
@@ -639,7 +639,7 @@
 .feed-list strong {
     display: block;
     margin-bottom: 4px;
-    font: 700 1.05rem "Fraunces", Georgia, serif;
+    font: 700 1.05rem "Cormorant Garamond", Georgia, serif;
 }
 
 .feed-list span {
@@ -717,7 +717,7 @@
     background: var(--f-paper);
     box-shadow: var(--f-shadow);
     color: var(--f-ink);
-    font: 700 0.85rem "DM Sans", system-ui, sans-serif;
+    font: 700 0.85rem "Manrope", system-ui, sans-serif;
     cursor: pointer;
     pointer-events: auto;
 }
@@ -754,7 +754,7 @@
     border: 0;
     background: none;
     color: var(--f-text);
-    font: 700 0.68rem "DM Sans", system-ui, sans-serif;
+    font: 700 0.68rem "Manrope", system-ui, sans-serif;
     text-decoration: none;
     cursor: pointer;
 }
@@ -1029,7 +1029,7 @@
 
 .feed-coach-title {
     margin: 0 0 6px;
-    font: 700 1.3rem / 1.15 "Fraunces", Georgia, serif;
+    font: 700 1.3rem / 1.15 "Cormorant Garamond", Georgia, serif;
 }
 
 .feed-coach-text {
@@ -1066,7 +1066,7 @@
     background: var(--f-paper);
     box-shadow: var(--f-shadow);
     color: var(--f-ink);
-    font: 700 0.85rem "DM Sans", system-ui, sans-serif;
+    font: 700 0.85rem "Manrope", system-ui, sans-serif;
     cursor: pointer;
     pointer-events: auto;
 }

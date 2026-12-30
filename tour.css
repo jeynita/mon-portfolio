@@ -18,7 +18,7 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s ease;
-    font-family: "DM Sans", system-ui, sans-serif;
+    font-family: "Manrope", system-ui, sans-serif;
 }
 
 .tour.is-open {
@@ -271,7 +271,7 @@
 .tour-title {
     margin: 0 0 0.45rem;
     padding-right: 1.6rem;
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 1.35rem;
     font-weight: 600;
     line-height: 1.2;
