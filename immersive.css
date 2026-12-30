@@ -112,3 +112,18 @@ main section::before{content:"";display:block;width:132px;height:10px;margin-bot
 .credits{padding:24px clamp(20px,7vw,120px) 110px;font-size:.75rem;color:var(--mist)}.credits ul{padding-left:18px}
 @media(max-width:800px){.city::after{background:#0f1416a8}.info{border-radius:64px 20px 20px 20px;padding:22px}}
 @media(prefers-reduced-motion:reduce){.gate{display:none}}
+
+.city{inset:9vh 7vw 11vh 42vw;border-radius:280px 280px 28px 28px;outline:1px solid #e8dcd244;box-shadow:0 40px 100px #0008}
+.city::after{background:linear-gradient(90deg,#0f1416aa,#0000 45%),linear-gradient(0deg,#0f1416aa,#0000 35%)}
+body::before{content:"";position:fixed;inset:0;z-index:-4;background:#0f1416}
+.city img{filter:saturate(.75) sepia(.14) brightness(.85)}
+.project .art{height:min(470px,64svh)}
+.project .scene{background:radial-gradient(closest-side,#0f1416dd,#0f141600)}
+.story,.timeline,#competences .sky,#proof,.events,#contact>p{background:#0f1416cc;border-radius:20px;padding:20px}
+h1.dalal{font-size:clamp(3rem,9.5vw,8.5rem);line-height:.95;text-shadow:0 8px 40px #000a}
+h1.dalal span{display:block;letter-spacing:.01em}
+h1.dalal em{font-size:1.5em;padding-left:.35em;color:var(--copper)}
+h1.dalal::after{content:"";display:block;width:min(360px,70%);height:10px;margin-top:22px;background:repeating-linear-gradient(90deg,#d49a7a 0 14px,#0000 14px 18px,#d3ae72 18px 22px,#0000 22px 26px,#8aa9ad 26px 44px)}
+.gate{font-size:clamp(2.2rem,8vw,5.5rem);text-align:center}
+.btn-primary[href*="samacommande"]{font-weight:700;padding:14px 26px}
+@media(max-width:800px){.city{inset:7vh 18px 34vh;border-radius:180px 180px 24px 24px}.city::after{background:linear-gradient(0deg,#0f1416cc,#0f141633)}}

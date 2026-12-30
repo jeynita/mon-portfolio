@@ -81,7 +81,7 @@ async function world() {
     const curve = new THREE.CatmullRomCurve3([v(-5, -6), v(-5, -2.5), v(-5, 1), ...top, v(5, 1), v(5, -2.5), v(5, -6)])
     const arch = new THREE.Group()
     ;[1, 1.12].forEach((s, k) => {
-      const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, k ? .012 : .035, 8), new THREE.MeshBasicMaterial({ color: tints[i % 10] }))
+      const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, k ? .012 : .035, 8), new THREE.MeshBasicMaterial({ color: tints[i % 10], transparent: true, opacity: .35 }))
       m.scale.setScalar(s)
       arch.add(m)
     })
@@ -103,7 +103,7 @@ async function world() {
     shards.setMatrixAt(i, o.matrix)
   }
   const lamp = new THREE.PointLight(0xe8c3ad, 60, 20)
-  scene.add(shards, lamp)
+  scene.add(lamp)
   const sea = new THREE.Points(new THREE.PlaneGeometry(30, depth + 20, small ? 50 : 90, small ? 220 : 400).rotateX(-Math.PI / 2),
     new THREE.PointsMaterial({ color: 0x8aa9ad, size: .035, transparent: true, opacity: .65 }))
   sea.position.set(0, -5, -depth / 2)
@@ -145,7 +145,8 @@ async function world() {
     pieces.forEach((p, n) => {
       const side = n % 2 ? -1 : 1
       p.g.position.set(side * (wide ? 4 : 1.4), (wide ? .6 : 2.6) + (calm ? 0 : Math.sin(ms / 1500 + n) * .25), -n * GAP)
-      p.g.scale.setScalar(wide ? 1 : .55)
+      p.g.visible = n === 0
+      p.g.scale.setScalar(wide ? .72 : .38)
       if (!calm) { p.g.rotation.y += dt * .25 + p.spin; p.g.rotation.x += dt * .08 }
       p.spin *= .94
     })
