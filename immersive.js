@@ -39,59 +39,110 @@ if (!calm && matchMedia('(pointer: fine)').matches) {
   })
 }
 
-async function sculpture() {
+// Captures SamaCommande et Jangeen : affichées dès que le fichier existe
+$$('img[data-slot]').forEach(img => {
+  const drop = () => { const sc = img.parentElement; img.remove(); sc.classList.add('empty') }
+  if (img.complete && !img.naturalWidth) drop(); else img.onerror = drop
+})
+
+async function world() {
   const THREE = await import('three')
   const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js')
-  const canvas = document.getElementById('gl')
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true })
   const small = matchMedia('(max-width: 800px)').matches
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.75))
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, .1, 50)
-  camera.position.z = 8
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 80)
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture
+  scene.background = new THREE.Color(0x120b1c)
+  scene.fog = new THREE.Fog(0x120b1c, 8, 34)
+
+  // Une étape par espace : chaque section et chaque projet
+  const stops = $$('#accueil, #a-propos, .project, #competences, #engagement, #contact')
+  const GAP = 14
+  const skies = [0x150c22, 0x1c0f28, 0x2a0d22, 0x241508, 0x08201d, 0x0b1a2e, 0x250b1e, 0x100c2a, 0x1f1030, 0x2b1220].map(c => new THREE.Color(c))
+  const tints = [0xd9b4e8, 0xf2a7c8, 0xff86bd, 0xf0a860, 0x6fe0c4, 0x86b8ff, 0xff8fb0, 0xa79bff, 0xe8b6ff, 0xffc09a]
+  const shapes = [
+    new THREE.IcosahedronGeometry(1.5, small ? 24 : 48), new THREE.TorusKnotGeometry(1, .3, 160, 20),
+    new THREE.TorusGeometry(1.4, .34, 24, 100), new THREE.OctahedronGeometry(1.6), new THREE.DodecahedronGeometry(1.4)
+  ]
   const time = { value: 0 }
-  const mat = new THREE.MeshPhysicalMaterial({ color: 0xd9b4e8, metalness: 1, roughness: .12, iridescence: 1, iridescenceIOR: 1.6 })
-  mat.onBeforeCompile = s => {
-    s.uniforms.t = time
-    s.vertexShader = 'uniform float t;\n' + s.vertexShader.replace('#include <begin_vertex>',
-      'vec3 transformed = position * (1. + .16*sin(position.x*2.6+t)*sin(position.y*3.1+t*.8) + .1*sin(position.z*4.+t*1.3));')
+  const pieces = stops.map((_, i) => {
+    const mat = new THREE.MeshPhysicalMaterial({ color: tints[i % 10], metalness: 1, roughness: .12, iridescence: 1 })
+    if (i === 0) mat.onBeforeCompile = s => {
+      s.uniforms.t = time
+      s.vertexShader = 'uniform float t;\n' + s.vertexShader.replace('#include <begin_vertex>',
+        'vec3 transformed = position * (1. + .15*sin(position.x*2.6+t)*sin(position.y*3.1+t*.8));')
+    }
+    const g = new THREE.Group()
+    g.add(new THREE.Mesh(shapes[i % shapes.length], mat))
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(6, .025, 8, 160), new THREE.MeshBasicMaterial({ color: tints[i % 10] }))
+    arch.position.z = -4
+    scene.add(g, arch)
+    arch.position.z += -i * GAP
+    return { g, spin: 0 }
+  })
+
+  const depth = stops.length * GAP
+  const shards = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.14),
+    new THREE.MeshStandardMaterial({ color: 0xffe3f1, metalness: .9, roughness: .15 }), small ? 160 : 360)
+  const o = new THREE.Object3D()
+  for (let i = 0; i < shards.count; i++) {
+    o.position.set((Math.random() - .5) * 22, (Math.random() - .5) * 14, 8 - Math.random() * depth)
+    o.rotation.set(Math.random() * 6, Math.random() * 6, 0)
+    o.scale.set(Math.random() + .2, Math.random() * 2 + .3, .5)
+    o.updateMatrix()
+    shards.setMatrixAt(i, o.matrix)
   }
-  const group = new THREE.Group()
-  group.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.45, small ? 32 : 64), mat))
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.3, .018, 8, 200), new THREE.MeshBasicMaterial({ color: 0xe9a178 }))
-  ring.rotation.x = 1.3
-  group.add(ring)
-  const pts = new Float32Array(900).map(() => (Math.random() - .5) * 12)
-  const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pts, 3)),
-    new THREE.PointsMaterial({ color: 0xf2a7c8, size: .02 }))
-  scene.add(group, dust)
-  const key = new THREE.DirectionalLight(0xff7ab8, 4)
-  key.position.set(-4, 2, 3)
-  scene.add(key)
-  let mx = 0, my = 0, seen = true
+  const lamp = new THREE.PointLight(0xff9acb, 60, 20)
+  scene.add(shards, lamp)
+
+  const progress = () => {
+    const y = scrollY + innerHeight / 2
+    const tops = stops.map(e => e.getBoundingClientRect().top + scrollY)
+    let i = 0
+    while (i < tops.length - 1 && y > tops[i + 1]) i++
+    const end = tops[i + 1] ?? document.body.scrollHeight
+    return i + Math.min(1, Math.max(0, (y - tops[i] - innerHeight / 2) / Math.max(1, end - tops[i])))
+  }
+  let mx = 0, my = 0, at = 0, last = 0
+  const ray = new THREE.Raycaster()
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5 })
+  addEventListener('click', e => {
+    if (e.target.closest('a,button')) return
+    ray.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2 }, camera)
+    pieces.forEach(p => { if (ray.intersectObject(p.g).length) p.spin = .25 })
+  })
   const draw = ms => {
+    const dt = Math.min(.05, (ms - last) / 1000)
+    last = ms
     time.value = ms / 1400
-    group.rotation.y += (mx * 1.2 + ms / 9000 - group.rotation.y) * .05
-    group.rotation.x += (my * .7 - group.rotation.x) * .05
-    dust.rotation.y = ms / 40000
+    at = calm ? progress() : at + (progress() - at) * Math.min(1, dt * 4)
+    const i = Math.floor(at), f = at - i
+    scene.background.lerpColors(skies[i % 10], skies[(i + 1) % 10], f)
+    scene.fog.color.copy(scene.background)
+    camera.position.set(mx * 1.4, -my, 9 - at * GAP)
+    camera.lookAt(0, 0, -at * GAP - 4)
+    lamp.position.set(mx * 8, -my * 6, 3 - at * GAP)
+    const wide = innerWidth > 800
+    pieces.forEach((p, n) => {
+      const side = n % 2 ? -1 : 1
+      p.g.position.set(side * (wide ? 4 : 1.4), (wide ? .6 : 2.6) + (calm ? 0 : Math.sin(ms / 1500 + n) * .25), -n * GAP)
+      p.g.scale.setScalar(wide ? 1 : .55)
+      if (!calm) { p.g.rotation.y += dt * .25 + p.spin; p.g.rotation.x += dt * .08 }
+      p.spin *= .94
+    })
     renderer.render(scene, camera)
   }
   const size = () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight
-    renderer.setSize(w, h, false)
-    camera.aspect = w / h
+    renderer.setSize(innerWidth, document.getElementById('gl').clientHeight, false)
+    camera.aspect = innerWidth / document.getElementById('gl').clientHeight
     camera.updateProjectionMatrix()
-    const wide = w > 800
-    group.position.set(wide ? 2.5 : 0, wide ? .6 : 1.1, 0)
-    group.scale.setScalar(wide ? 1 : .6)
-    if (calm) draw(2000)
+    if (calm) draw(0)
   }
   addEventListener('resize', size)
   size()
-  if (calm) return
-  new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(canvas)
-  renderer.setAnimationLoop(ms => seen && draw(ms))
+  if (calm) addEventListener('scroll', () => draw(0), { passive: true })
+  else renderer.setAnimationLoop(draw)
 }
-sculpture().catch(() => document.getElementById('accueil').classList.add('nogl'))
+world().catch(() => document.body.classList.add('nogl'))
