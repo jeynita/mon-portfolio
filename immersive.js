@@ -208,7 +208,7 @@ function enter(id) {
   } else img.style.opacity = 1
 }
 enter('accueil')
-const walk = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && enter(e.target.id)), { rootMargin: '-50% 0px -50%' })
+const walk = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && enter({ formation: 'a-propos', experiences: 'a-propos', studio: 'contact' }[e.target.id] || e.target.id)), { rootMargin: '-50% 0px -50%' })
 $$('main section').forEach(s => walk.observe(s))
 if (!calm) addEventListener('pointermove', e => {
   document.querySelector('.city').style.translate = `${(e.clientX / innerWidth - .5) * -18}px ${(e.clientY / innerHeight - .5) * -12}px`
@@ -217,3 +217,38 @@ if (window.gsap && !calm) {
   if (window.ScrollTrigger) gsap.to('.city', { yPercent: -4, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1 } })
   gsap.to('.gate', { clipPath: 'inset(0% 50% 0% 50%)', duration: 1.1, delay: .5, ease: 'expo.inOut', onComplete: () => document.querySelector('.gate').remove() })
 } else document.querySelector('.gate').remove()
+
+// Demande de devis : envoi réel par e-mail (FormSubmit), avec repli sur la messagerie
+const MAIL = 'dieynababalde362@gmail.com'
+const form = document.getElementById('devis'), status = document.getElementById('status'), fallback = document.getElementById('fallback')
+const contact = form.elements.Contact
+contact.oninput = () => contact.setCustomValidity('')
+form.onsubmit = async e => {
+  e.preventDefault()
+  const v = contact.value.trim()
+  const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+  const isPhone = /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 8
+  if (!isMail && !isPhone) { contact.setCustomValidity('Indiquez un e-mail ou un numéro de téléphone valide.'); contact.reportValidity(); return }
+  const data = Object.fromEntries(new FormData(form))
+  const body = ['Nom', 'Contact', 'Type', 'Besoin', 'Budget'].map(k => `${k} : ${data[k] || '-'}`).join('\n')
+  const button = form.querySelector('button')
+  button.disabled = true
+  fallback.hidden = true
+  status.textContent = 'Envoi en cours…'
+  try {
+    const r = await fetch(`https://formsubmit.co/ajax/${MAIL}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...data, _subject: 'Demande de devis - Jeenabou Boddo', ...(isMail && { _replyto: v }) }),
+      signal: AbortSignal.timeout(15000)
+    })
+    const res = await r.json()
+    if (!r.ok || String(res.success) !== 'true') throw new Error(res.message)
+    form.reset()
+    status.textContent = 'Merci, votre demande est bien partie. Je vous répondrai dès que possible.'
+  } catch {
+    status.textContent = 'L’envoi n’a pas abouti. Votre texte est conservé : envoyez-le avec votre messagerie.'
+    fallback.href = `mailto:${MAIL}?subject=${encodeURIComponent('Demande de devis')}&body=${encodeURIComponent(body)}`
+    fallback.hidden = false
+  }
+  button.disabled = false
+}

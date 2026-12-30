@@ -25,23 +25,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;display=swap" rel="stylesheet"/>
 <link href="immersive.css" rel="stylesheet"/>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer="" src="immersive.js"></script></head><body><div class="gate" aria-hidden="true"><span lang="wo">DALAL AKK JAMM</span></div><div class="city" aria-hidden="true"><img data-s="accueil" src="images/dakar/rue.jpg" data-remote="https://commons.wikimedia.org/wiki/Special:FilePath/Dakar_%28rue%29.jpg?width=1600" alt=""><img data-s="a-propos" src="images/dakar/mermoz.jpg" data-remote="https://commons.wikimedia.org/wiki/Special:FilePath/DakarMermoz.JPG?width=1600" alt=""><img data-s="projets" src="images/dakar/plateau.jpg" data-remote="https://commons.wikimedia.org/wiki/Special:FilePath/Dakar_-_Panorama_urbain.jpg?width=1600" alt=""><img data-s="competences" src="images/dakar/soweto.jpg" data-remote="https://commons.wikimedia.org/wiki/Special:FilePath/Dakar_-_Place_Soweto.JPG?width=1600" alt=""><img data-s="engagement" src="images/dakar/guediawaye.jpg" data-remote="https://commons.wikimedia.org/wiki/Special:FilePath/Dakar_-_Guediawaye.jpg?width=1600" alt=""><img data-s="contact" src="images/dakar/corniche.jpg" data-remote="https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_sunset_dakar_corniche.jpg?width=1600" alt=""></div><p class="place" aria-hidden="true"></p><canvas aria-hidden="true" id="gl"></canvas>
 <a class="skip" href="#projets">Aller au contenu</a><div aria-hidden="true" class="cursor"></div>
-<nav aria-label="Navigation principale"><a href="#accueil"><span>Arrivée</span></a><a href="#a-propos"><span>Mermoz · moi</span></a><a href="#projets"><span>Plateau · projets</span></a><a href="#competences"><span>Soweto · savoirs</span></a><a href="#engagement"><span>Guédiawaye · élan</span></a><a href="#contact"><span>Corniche · contact</span></a></nav>
+<nav aria-label="Navigation principale"><a href="#accueil"><span>Arrivée</span></a><a href="#a-propos"><span>Mermoz · moi</span></a><a href="#formation"><span>Formation</span></a><a href="#experiences"><span>Expériences</span></a><a href="#projets"><span>Plateau · projets</span></a><a href="#competences"><span>Soweto · savoirs</span></a><a href="#engagement"><span>Guédiawaye · élan</span></a><a href="#studio"><span>Jeenabou Boddo Studio</span></a><a href="#contact"><span>Corniche · contact</span></a></nav>
 <main><section id="accueil">
 <p class="who">Moi, c’est Dieynaba Baldé, développeuse et étudiante en DIT1 Informatique à Dakar.</p>
 <h1 class="dalal" lang="wo"><span>DALAL AKK</span> <em>JAMM</em></h1>
 <p class="hello">Bienvenue ! Je crée des applications web et Java, et j’aime donner une vraie forme aux idées.</p></section>
-<section id="a-propos"><h2>Un peu de <em>moi.</em></h2><figure class="portal rv"><img alt="Portrait de Dieynaba Baldé" height="400" src="images/photo.jpg" width="400"/></figure><div class="story"><p class="rv">Je suis curieuse, un peu rêveuse, et j’aime découvrir de nouvelles choses. Quand quelque chose m’intrigue, je cherche à comprendre comment ça marche, puis j’essaie à ma façon.</p><p class="rv">L’informatique me permet de créer et de résoudre des problèmes. J’aime surtout le développement logiciel, la cybersécurité et l’intelligence artificielle.</p><p class="rv">Je ne sais pas encore tout. J’apprends, je teste, je me trompe parfois, je recommence, et j’aime ça.</p><ol class="timeline">
+<section id="a-propos"><h2>Un peu de <em>moi.</em></h2><figure class="portal rv"><img alt="Portrait de Dieynaba Baldé" height="400" src="images/photo.jpg" width="400"/></figure><div class="story"><p class="rv">Je suis curieuse, un peu rêveuse, et j’aime découvrir de nouvelles choses. Quand quelque chose m’intrigue, je cherche à comprendre comment ça marche, puis j’essaie à ma façon.</p><p class="rv">L’informatique me permet de créer et de résoudre des problèmes. J’aime surtout le développement logiciel, la cybersécurité et l’intelligence artificielle.</p><p class="rv">Je ne sais pas encore tout. J’apprends, je teste, je me trompe parfois, je recommence, et j’aime ça.</p></section>
+<section id="formation"><h2>Ma <em>formation</em></h2><ol class="timeline">
 <li>
 <span class="timeline-date">2026 - 2028</span>
 <p><strong>DIT Informatique (en cours)</strong>, École Supérieure Polytechnique, Dakar</p>
-</li>
-<li>
-<span class="timeline-date">Mai - juillet 2026</span>
-<p><strong>Stagiaire en développement logiciel — équipe Core Processing</strong>, InTouch Group</p>
-<p>Participation au développement de GenConnect, une plateforme web visant à automatiser la génération de connecteurs de paiement. Contributions au développement frontend et backend et à l’intégration de mécanismes d’authentification.</p>
-<p><strong>Environnement :</strong> React, Node.js, TypeScript, Spring Boot, Keycloak, Docker et Maven.</p>
 </li>
 <li>
 <span class="timeline-date">2026</span>
@@ -52,6 +49,12 @@
 <p><strong>BAC S2</strong>, Groupe Scolaire Seydou Nourou Tall, Pikine</p>
 </li>
 </ol></section>
+<section id="experiences"><h2>Expériences <em>professionnelles</em></h2><ol class="timeline">
+<li><span class="timeline-date">Mai - juillet 2026</span>
+<p><strong>Stage en développement informatique</strong>, InTouch Group (équipe Core Processing)</p>
+<p><strong>Projet du stage : GenConnect</strong>, une plateforme web visant à automatiser la génération de connecteurs de paiement.</p>
+<p>J’ai contribué à ce projet en participant au développement frontend et backend et à l’intégration de mécanismes d’authentification.</p>
+<p><strong>Environnement :</strong> React, Node.js, TypeScript, Spring Boot, Keycloak, Docker et Maven.</p></li></ol></section>
 <section id="projets"><h2>Mes <em>projets</em></h2><article class="project shot" style="--h:322"><div aria-hidden="true" class="art"><div class="scene"><img alt="Page d’accueil de SamaCommande" data-slot="" src="images/samacommande.jpg"/></div></div><div class="info rv"><p class="card-tag">Application web full-stack · Java, Spring Boot, React</p><h3>SamaCommande</h3><p>
         Une application pour commander et se faire livrer, pensée pour les étudiants. Les boutiques présentent leurs produits, les étudiants commandent et des livreurs s’occupent de la livraison. On peut aussi suivre ses commandes et gérer les paiements via Wave et Orange Money.
     </p><p>
@@ -87,20 +90,7 @@
 <a class="btn btn-secondary" href="https://github.com/jeynita/Site_Actu_Dynamique" rel="noopener" target="_blank">Code source</a>
 </div></div></article></section>
 <section id="competences"><h2>Mes <em>compétences</em></h2><p aria-live="polite" id="proof">Clique sur une compétence pour voir où je l’ai utilisée.</p><div class="sky"><button class="skill" data-proof="Le langage côté serveur de SamaCommande." style="--d:0" type="button">Java</button><button class="skill" data-proof="Le back-end de SamaCommande, et une partie de mon stage sur GenConnect." style="--d:1" type="button">Spring Boot</button><button class="skill" data-proof="" style="--d:2" type="button">C</button><button class="skill" data-proof="Toute la logique de Sénégal Challenge : duos tirés au hasard, chrono, scores et guide de première visite." style="--d:3" type="button">JavaScript</button><button class="skill" data-proof="Utilisé pendant mon stage, sur GenConnect." style="--d:4" type="button">Node.js</button><button class="skill" data-proof="Utilisé pendant mon stage, sur GenConnect." style="--d:0" type="button">TypeScript</button><button class="skill" data-proof="L’interface de SamaCommande, et le front-end de GenConnect pendant mon stage." style="--d:1" type="button">React</button><button class="skill" data-proof="SénSanté : entraînement d'un modèle de pré-diagnostic et exposition par une API." style="--d:2" type="button">Python</button><button class="skill" data-proof="API REST de SénSanté, documentée automatiquement avec Swagger." style="--d:3" type="button">FastAPI</button><button class="skill" data-proof="Back-end du Site Actu Dynamique : sessions, CRUD des articles et gestion de trois profils." style="--d:4" type="button">PHP</button><button class="skill" data-proof="Interface responsive de Sénégal Challenge et de ce portfolio." style="--d:0" type="button">HTML / CSS</button><button class="skill" data-proof="" style="--d:1" type="button">JDBC</button><button class="skill" data-proof="Base du Site Actu Dynamique (utilisateurs, articles, catégories), interrogée avec des requêtes préparées PDO." style="--d:2" type="button">MySQL</button><button class="skill" data-proof="Versionnement de mes projets, et déploiement de ce portfolio avec GitHub Pages." style="--d:3" type="button">Git / GitHub</button><button class="skill" data-proof="Utilisé pendant mon stage, sur GenConnect." style="--d:4" type="button">Docker</button><button class="skill" data-proof="" style="--d:0" type="button">Google Cloud</button><button class="skill" data-proof="Utilisé pendant mon stage, sur GenConnect." style="--d:1" type="button">OAuth2 / Keycloak</button><button class="skill" data-proof="" style="--d:2" type="button">UML / Merise</button></div></section>
-<section id="engagement"><h2>En dehors des <em>projets</em></h2><div class="events"><article class="event">
-<span aria-hidden="true" class="event-icon">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m8 7-5 5 5 5"></path><path d="m16 7 5 5-5 5"></path><path d="m14 4-4 16"></path></svg>
-</span>
-<div class="event-tags">
-<span class="event-tag">Hackathon</span>
-<span class="event-tag">Dakar</span>
-</div>
-<h3>Hackathon du Musée des Civilisations Noires</h3>
-<p>
-                        J'ai participé à un hackathon réalisé pour le Musée des Civilisations Noires,
-                        à Dakar.
-                    </p>
-</article><article class="event">
+<section id="engagement"><h2>Engagements et <em>activités</em></h2><div class="events"><article class="event">
 <span aria-hidden="true" class="event-icon">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"></path><path d="M7 6H4v2a4 4 0 0 0 4 4"></path><path d="M17 6h3v2a4 4 0 0 1-4 4"></path></svg>
 </span>
@@ -128,6 +118,34 @@
                         Membre du club Synapse de l'ESP. J'ai participé à plusieurs événements,
                         dont l'organisation du 60e anniversaire de l'école.
                     </p>
+</article><article class="event">
+<span aria-hidden="true" class="event-icon">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m8 7-5 5 5 5"></path><path d="m16 7 5 5-5 5"></path><path d="m14 4-4 16"></path></svg>
+</span>
+<div class="event-tags">
+<span class="event-tag">Participation</span>
+<span class="event-tag">Dakar</span>
+</div>
+<h3>Hackathon du Musée des Civilisations Noires</h3>
+<p>
+                        J'ai participé à un hackathon réalisé pour le Musée des Civilisations Noires,
+                        à Dakar.
+                    </p>
 </article></div></section>
+<section id="studio" aria-labelledby="studio-t"><div class="brand"><span class="mono" aria-hidden="true">JB</span>
+<h2 id="studio-t">JEENABOU BODDO <em>Digital Studio</em></h2></div>
+<p>C’est mon initiative : une petite structure indépendante, encore en construction. Je veux y concevoir des solutions numériques adaptées aux besoins réels des professionnels, en avançant un projet après l’autre et en restant proche des personnes avec qui je travaille.</p>
+<ul class="services"><li>Sites vitrines, landing pages et portfolios</li><li>Catalogues numériques</li><li>Applications web et outils de gestion</li><li>Suivi des commandes et organisation de l’activité</li></ul>
+<a class="btn btn-primary" href="#devis">Discuter de mon projet</a>
+<form id="devis"><h3>Parlez-moi de votre projet</h3>
+<label>Nom et prénom<input name="Nom" autocomplete="name" required maxlength="100"></label>
+<label>E-mail ou téléphone<input name="Contact" required maxlength="100"></label>
+<label>Type de projet<select name="Type" required><option value="">Choisir</option><option>Site vitrine, landing page ou portfolio</option><option>Catalogue numérique</option><option>Application web ou outil de gestion</option><option>Suivi des commandes et organisation</option><option>Autre</option></select></label>
+<label>Votre besoin<textarea name="Besoin" rows="5" required maxlength="3000"></textarea></label>
+<label>Budget indicatif (facultatif)<input name="Budget" maxlength="100"></label>
+<input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn btn-primary">Envoyer ma demande</button>
+<p class="note">Votre demande m’est transmise par e-mail via le service FormSubmit.</p>
+<p id="status" role="status"></p><a id="fallback" class="btn" hidden>Envoyer avec ma messagerie</a></form></section>
 <section id="contact"><h2>Travaillons <em>ensemble</em></h2><p>Une alternance, un projet ou une idée à partager ? Écris-moi, je serai ravie d’en discuter.</p><div class="links"><a class="btn btn-primary" href="mailto:dieynababalde362@gmail.com">Envoyer un e-mail</a><a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" rel="noopener" target="_blank">Consulter mon CV</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/dieynaba-balde-01b881343" rel="noopener" target="_blank">LinkedIn</a><a class="btn btn-secondary" href="https://github.com/jeynita" rel="noopener" target="_blank">GitHub</a></div>
 <footer>Dieynaba Baldé · Dakar · Sénégal</footer></section></main><details class="credits"><summary>Crédits photographiques (recadrées et teintées)</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Dakar_%28rue%29.jpg" target="_blank" rel="noopener">Arrivée</a> : Théo Vansteenkeste, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:DakarMermoz.JPG" target="_blank" rel="noopener">Mermoz</a> : Ji-Elle, licence sur la page</li><li><a href="https://commons.wikimedia.org/wiki/File:Dakar_-_Panorama_urbain.jpg" target="_blank" rel="noopener">Le Plateau</a> : Initsogan, CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Dakar_-_Place_Soweto.JPG" target="_blank" rel="noopener">Place Soweto</a> : HaguardDuNord, licence sur la page</li><li><a href="https://commons.wikimedia.org/wiki/File:Dakar_-_Guediawaye.jpg" target="_blank" rel="noopener">Guédiawaye</a> : Vincenzo Fotoguru Iaconianni, CC BY-SA 2.5</li><li><a href="https://commons.wikimedia.org/wiki/File:Beautiful_sunset_dakar_corniche.jpg" target="_blank" rel="noopener">La Corniche</a> : auteur et licence sur la page</li></ul></details><dialog id="zoom" aria-label="Image agrandie"><img alt=""><form method="dialog"><button>Fermer</button></form></dialog></body></html>
