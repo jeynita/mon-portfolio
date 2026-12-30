@@ -252,3 +252,12 @@ form.onsubmit = async e => {
   }
   button.disabled = false
 }
+
+// Le formulaire reste replié jusqu'au clic
+const opener = document.getElementById('open-devis')
+opener.onclick = () => {
+  form.hidden = !form.hidden
+  opener.setAttribute('aria-expanded', !form.hidden)
+  window.ScrollTrigger?.refresh()
+  if (!form.hidden) form.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+}
