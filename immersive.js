@@ -48,13 +48,13 @@ $$('img[data-slot]').forEach(img => {
 async function world() {
   const THREE = await import('three')
   const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js')
-  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true })
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true })
   const small = matchMedia('(max-width: 800px)').matches
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 80)
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture
-  scene.background = new THREE.Color(0x101117)
+  scene.background = null
   scene.fog = new THREE.Fog(0x101117, 8, 34)
 
   // Une étape par espace : chaque section et chaque projet
@@ -136,8 +136,8 @@ async function world() {
     time.value = ms / 1400
     at = calm ? progress() : at + (progress() - at) * Math.min(1, dt * 4)
     const i = Math.floor(at), f = at - i
-    scene.background.lerpColors(skies[i % 10], skies[(i + 1) % 10], f)
-    scene.fog.color.copy(scene.background)
+    scene.fog.color.lerpColors(skies[i % 10], skies[(i + 1) % 10], f)
+    
     camera.position.set(mx * 1.4, -my, 9 - at * GAP)
     camera.lookAt(0, 0, -at * GAP - 4)
     lamp.position.set(mx * 8, -my * 6, 3 - at * GAP)
@@ -185,3 +185,34 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   $$('h2').forEach(el => scrub(el, { x: -70, opacity: 0 }, { x: 0, opacity: 1 }, 'top 55%'))
   addEventListener('load', () => ScrollTrigger.refresh())
 }
+
+// La ville : un lieu réel par section, on y entre par une porte
+const shots = $$('.city img'), place = document.querySelector('.place')
+shots.forEach(img => {
+  const fallback = () => { img.onerror = () => img.remove(); img.src = img.dataset.remote }
+  img.onerror = fallback
+  if (img.complete && !img.naturalWidth) fallback()
+})
+let current, depth = 1
+function enter(id) {
+  const img = shots.find(s => s.dataset.s === id)
+  if (!img || img === current) return
+  current = img
+  img.style.zIndex = ++depth
+  place.textContent = document.querySelector(`nav a[href="#${id}"] span`)?.textContent || ''
+  if (window.gsap && !calm) {
+    gsap.fromTo(img, { opacity: 1, clipPath: 'inset(45% 40% 0% 40% round 50vw 50vw 0px 0px)', scale: 1.3 },
+      { clipPath: 'inset(0% 0% 0% 0% round 0vw 0vw 0px 0px)', scale: 1.08, duration: 1.5, ease: 'expo.inOut', overwrite: true })
+    gsap.fromTo(place, { y: 30, opacity: 0 }, { y: 0, opacity: 1, delay: .6 })
+  } else img.style.opacity = 1
+}
+enter('accueil')
+const walk = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && enter(e.target.id)), { rootMargin: '-50% 0px -50%' })
+$$('main section').forEach(s => walk.observe(s))
+if (!calm) addEventListener('pointermove', e => {
+  document.querySelector('.city').style.translate = `${(e.clientX / innerWidth - .5) * -18}px ${(e.clientY / innerHeight - .5) * -12}px`
+})
+if (window.gsap && !calm) {
+  if (window.ScrollTrigger) gsap.to('.city', { yPercent: -4, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1 } })
+  gsap.to('.gate', { clipPath: 'inset(0% 50% 0% 50%)', duration: 1.1, delay: .5, ease: 'expo.inOut', onComplete: () => document.querySelector('.gate').remove() })
+} else document.querySelector('.gate').remove()
