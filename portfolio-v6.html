@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Portfolio de Dieynaba Baldé, étudiante en informatique à l'ESP de Dakar, à la recherche d'une alternance en développement logiciel.">
+    <meta name="author" content="Dieynaba Baldé">
+    <meta name="theme-color" content="#F3EADB">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="canonical" href="https://jeynita.github.io/mon-portfolio/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Dieynaba Baldé">
+    <meta property="og:title" content="Portfolio de Dieynaba Baldé | Étudiante en informatique">
+    <meta property="og:description" content="Dalal ak jàmm ! Bienvenue sur mon portfolio : applications web et Java, de l'idée à la mise en ligne. À la recherche d'une alternance à Dakar.">
+    <meta property="og:url" content="https://jeynita.github.io/mon-portfolio/">
+    <meta property="og:image" content="https://jeynita.github.io/mon-portfolio/preview-v2.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dalal ak jàmm : portfolio de Dieynaba Baldé, étudiante à l'ESP de Dakar">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <title>Portfolio de Dieynaba Baldé | Étudiante en informatique à Dakar</title>
+
+    <!-- Données structurées : aide les moteurs de recherche à reconnaître ton profil -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dieynaba Baldé",
+        "url": "https://jeynita.github.io/mon-portfolio/",
+        "jobTitle": "Étudiante en informatique",
+        "description": "Étudiante en informatique à l'ESP de Dakar, à la recherche d'une alternance en développement logiciel.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Dakar",
+            "addressCountry": "SN"
+        },
+        "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "École Supérieure Polytechnique de Dakar"
+        },
+        "sameAs": [
+            "https://github.com/jeynita",
+            "https://www.linkedin.com/in/dieynaba-balde-01b881343"
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tour.css">
+    <link rel="stylesheet" href="cv.css">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="events.css">
+        <link rel="stylesheet" href="feed.css">
+
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    
+    <script src="script.js" defer></script>
+    <script src="tour.js" defer></script>
+    <script src="cv.js" defer></script>
+    <script src="events.js" defer></script>
+    <script src="feed.js" defer></script>
+        <script src="feed-tour.js" defer></script>
+            
+<style>
+.event:hover{rotate:y -7deg}.events-grid{perspective:1400px}
+#projets .cards.envol{display:block;position:relative;height:100vh;margin:0;padding:0;overflow:visible}
+.scene{position:absolute;inset:0;display:grid;place-items:center;visibility:hidden}
+.envol .scene .card{width:min(460px,88vw);box-shadow:0 0 70px -10px #e3ae55;background:#fbf6ec}
+.envol .card p{font-size:.9rem;line-height:1.45}.envol .card-shot img{height:22vh;object-fit:cover;object-position:top}
+.rayons{position:absolute;width:130vmin;height:130vmin;border-radius:50%;background:repeating-conic-gradient(#e3ae5566 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(#000,transparent 68%);mask:radial-gradient(#000,transparent 68%);z-index:-1}
+.lueur{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;pointer-events:none;z-index:40;background:radial-gradient(circle,#e3ae5540,transparent 65%)}
+.or{position:fixed;width:9px;height:9px;border-radius:50%;background:#e3ae55;pointer-events:none;z-index:999}
+</style>
+<script>
+addEventListener("DOMContentLoaded",function(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches||!window.gsap)return;
+var box=document.querySelector("#projets .cards");
+if(box&&window.ScrollTrigger){
+var cards=[].slice.call(box.querySelectorAll(".card"));box.classList.add("envol");
+var tl=gsap.timeline({scrollTrigger:{trigger:"#projets",start:"top top",end:"+="+cards.length*900,pin:true,scrub:.8,refreshPriority:1,invalidateOnRefresh:true}});
+cards.forEach(function(c,i){var s=document.createElement("div"),r=document.createElement("i"),sens=i%2?-1:1;s.className="scene";r.className="rayons";box.append(s);s.append(r,c);
+tl.fromTo(s,{autoAlpha:i?0:.7,scale:i?.05:.6,rotation:-14*sens,filter:"brightness(2.5) blur(10px)"},{autoAlpha:1,scale:1,rotation:0,filter:"brightness(1) blur(0px)",duration:1,ease:"back.out(1.4)",immediateRender:true})
+.fromTo(r,{rotation:0,scale:.2},{rotation:60*sens,scale:1,duration:1.8},"<").to({},{duration:.6});
+if(i<cards.length-1)tl.to(s,{y:function(){return -innerHeight*1.2},x:260*sens,rotation:22*sens,scale:.45,autoAlpha:0,duration:.9,ease:"power2.in"})});
+function ajuster(){cards.forEach(function(c){c.style.scale=Math.min(1,(box.clientHeight-16)/c.offsetHeight)})}
+ajuster();addEventListener("resize",ajuster);addEventListener("load",function(){ajuster();ScrollTrigger.refresh()});ScrollTrigger.sort();ScrollTrigger.refresh()}
+if(matchMedia("(pointer: fine)").matches){var l=document.createElement("div");l.className="lueur";document.body.append(l);var x=gsap.quickTo(l,"x",{duration:.5}),y=gsap.quickTo(l,"y",{duration:.5});addEventListener("pointermove",function(e){x(e.clientX);y(e.clientY)})}
+// Pluie d'or quand on tire un mot
+var b=document.getElementById("draw-button");b&&b.addEventListener("click",function(){var r=b.getBoundingClientRect();for(var i=0;i<28;i++){var p=document.createElement("i");p.className="or";document.body.append(p);
+gsap.fromTo(p,{x:0,y:0,left:r.left+r.width/2,top:r.top},{x:gsap.utils.random(-220,220),y:gsap.utils.random(-260,60),autoAlpha:0,scale:gsap.utils.random(.4,1.6),duration:1.2,ease:"power3.out",onComplete:p.remove.bind(p)})}});
+});
+</script>
+<style>
+#projets:has(.envol){padding-top:90px;padding-bottom:0}#projets:has(.envol)::before{display:none}#projets:has(.envol) h2{margin-bottom:6px}
+#projets .cards.envol{height:calc(100vh - 230px)}
+@media(min-width:761px){.envol .scene .card:has(.card-shot){width:min(940px,88vw);display:grid;grid-template-columns:1.1fr 1fr;column-gap:28px;align-content:center}
+.envol .card .card-shot{grid-row:span 6;align-self:center;margin:0}.envol .card .card-shot img{height:34vh}}
+@media(max-width:760px){.header{position:relative;top:0}#projets:has(.envol){padding-top:12px}#projets .cards.envol{height:calc(100vh - 130px)}}
+</style>
+<style>
+.marquee{display:none}
+.card-tag{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+.skills{display:block!important;font:600 1.25rem/2.1 var(--display);color:var(--ink)}
+.skills li{display:inline;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;color:var(--ink)!important}
+.skills li+li::before{content:"·";color:#c0592f;margin:0 .6em}
+</style>
+<style>
+#contact{position:relative;margin-top:120px;padding-top:180px;padding-bottom:100px;color:#fbf6ec;background:linear-gradient(transparent,#2b2f55 130px,#11182b 320px);box-shadow:0 0 0 100vmax transparent}
+#contact::before{display:none}
+#contact::after{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(transparent,#2b2f55 130px,#11182b 320px)}
+#contact{background:none}
+#contact h2{color:#fbf6ec;text-shadow:0 0 30px #e3ae5599}#contact .lead,#contact .section-label{color:#f3d9a4}
+#contact .btn-secondary{color:#fbf6ec;border-color:#fbf6ec80;background:transparent}
+.footer{background:#11182b;color:#c3c1d3;margin-top:0;border:0}
+.etoile{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #fff8;animation:brille 2.5s ease-in-out infinite alternate;pointer-events:none}
+.lune{position:absolute;right:6%;top:150px;width:80px;height:80px;border-radius:50%;box-shadow:-20px 14px 0 0 #f7e7bd;filter:drop-shadow(0 0 18px #f7e7bd88);pointer-events:none}
+@keyframes brille{from{opacity:.15}to{opacity:1}}
+@media(max-width:760px){.lune{width:44px;height:44px;box-shadow:-11px 8px 0 0 #f7e7bd}.header .nav{flex-wrap:nowrap;gap:2px;width:100%;justify-content:space-between}.header .nav a{font-size:.8rem;padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){.etoile{animation:none}}
+</style>
+<script>
+addEventListener("DOMContentLoaded",function(){var c=document.getElementById("contact");if(!c)return;
+var n=document.createElement("div");n.className="ciel-nuit";n.setAttribute("aria-hidden","true");c.append(n);
+for(var i=0;i<60;i++){var e=document.createElement("i");e.className="etoile";e.setAttribute("aria-hidden","true");e.style.left=Math.random()*100+"%";e.style.top=25+Math.random()*73+"%";e.style.animationDelay=Math.random()*3+"s";e.style.zIndex=-1;c.append(e)}
+var l=document.createElement("div");l.className="lune";l.setAttribute("aria-hidden","true");c.append(l)});
+</script>
+<style>
+#contact{isolation:isolate}
+#contact::after{width:auto;height:auto;border:0;border-radius:0;filter:none;opacity:1;transform:none;translate:none;rotate:none;scale:none;animation:none;margin:0;pointer-events:none}
+.footer a,.footer button{color:#f3d9a4!important}
+</style>
+<style>#contact::after{display:none!important}
+#contact .ciel-nuit{position:absolute!important;top:0;bottom:0;left:50%;width:100vw;margin:0 0 0 -50vw;z-index:-2!important;background:linear-gradient(transparent,#2b2f55 130px,#11182b 320px)}
+#contact .etoile{position:absolute!important;z-index:-1!important;margin:0;display:block}#contact .lune{position:absolute!important;margin:0}</style></head>
+
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true">
+        <svg viewBox="0 0 400 300" fill="currentColor" stroke="currentColor" stroke-linecap="round">
+            <path stroke="none" d="M140 300 C152 240 158 200 154 160 L246 160 C242 200 248 240 262 300 Z"/>
+            <path fill="none" stroke-width="12" d="M170 164 C150 130 110 112 70 100"/>
+            <path fill="none" stroke-width="12" d="M186 162 C176 122 150 84 120 56"/>
+            <path fill="none" stroke-width="13" d="M200 162 C200 122 200 82 205 42"/>
+            <path fill="none" stroke-width="12" d="M216 162 C226 122 256 88 290 62"/>
+            <path fill="none" stroke-width="12" d="M232 164 C252 136 292 116 335 106"/>
+            <g stroke="none">
+                <ellipse cx="70" cy="96" rx="40" ry="18"/>
+                <ellipse cx="120" cy="52" rx="38" ry="18"/>
+                <ellipse cx="205" cy="36" rx="44" ry="19"/>
+                <ellipse cx="290" cy="56" rx="38" ry="18"/>
+                <ellipse cx="335" cy="100" rx="40" ry="18"/>
+            </g>
+        </svg>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="header">
+        <a class="logo" href="#accueil">Dieynaba<span>Baldé</span></a>
+
+                <nav class="nav" aria-label="Navigation principale">
+            <a href="#projets">Projets</a>
+            <a href="#a-propos">À propos</a>
+            <a href="#engagement">Engagement</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+        <main id="contenu">
+
+        <!-- =========================
+             1. ACCUEIL
+        ========================== -->
+        <section class="hero" id="accueil">
+            <div class="hero-text">
+                <p class="eyebrow">DIEYNABA BALDÉ · ÉTUDIANTE EN INFORMATIQUE</p>
+
+                <h1 id="hero-title" lang="wo">
+                    Dalal ak
+                    <span class="hl">jàmm.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Étudiante en DIT1 Informatique à l'ESP de Dakar qui conçoit et déploie
+                    des applications web et Java, en partant de l'idée jusqu'à la mise en ligne.
+                </p>
+
+                <p class="status">À la recherche d'une alternance à Dakar</p>
+
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#projets">Voir mes projets</a>
+                    <a class="btn btn-secondary" href="#contact">Me contacter</a>
+                    <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" target="_blank" rel="noopener" data-cv-open>Consulter mon CV</a>
+                                    <button type="button" class="btn btn-feed" data-feed-open>Découvrir en swipe</button>
+                </div>
+            </div>
+
+            <div class="saladier-wrap">
+                <p class="draw-hint">Clique sur un mot ou tire-en un au hasard.</p>
+
+                <div class="saladier" id="saladier"></div>
+
+                <button type="button" class="btn btn-primary" id="draw-button">Tirer un mot</button>
+
+                <div class="draw-result" id="draw-result" aria-live="polite" hidden>
+                    <p class="draw-skill" id="draw-skill"></p>
+                    <p class="draw-proof" id="draw-proof"></p>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee__track" id="marquee-track"></div>
+        </div>
+
+
+        <!-- =========================
+             2. PROJETS
+        ========================== -->
+        <section class="section" id="projets">
+            <p class="section-label">Projets</p>
+            <h2>Ce que j'ai construit</h2>
+
+            <div class="cards">
+
+                <!-- Sénégal Challenge -->
+                <article class="card">
+                    <a class="card-shot" href="https://senegal-challenge.netlify.app" target="_blank" rel="noopener" aria-label="Ouvrir Sénégal Challenge">
+                        <span class="card-shot__bar" aria-hidden="true"><i></i><i></i><i></i><em>senegal-challenge.netlify.app</em></span>
+                        <img src="images/senegal-challenge.jpg" alt="Capture d'écran du jeu Sénégal Challenge" loading="lazy" decoding="async">
+                    </a>
+                    <p class="card-tag">Jeu web · HTML, CSS, JavaScript</p>
+                    <h3>Sénégal Challenge</h3>
+                    <p>
+                        Jeu de mime et de devinettes à jouer entre amis sur un seul téléphone :
+                        duos tirés au hasard, saladier de mots, chrono, scores et guide de première visite.
+                        Conçu, déployé et amélioré à partir des retours de joueurs.
+                    </p>
+                    <div class="card-links">
+                        <a class="btn btn-primary" href="https://senegal-challenge.netlify.app" target="_blank" rel="noopener">Jouer</a>
+                        <a class="btn btn-secondary" href="https://github.com/jeynita/senegal-challenge" target="_blank" rel="noopener">Code source</a>
+                    </div>
+                </article>
+
+                <!-- SénSanté -->
+                <article class="card">
+                    <div class="card-shot">
+                        <span class="card-shot__bar" aria-hidden="true"><i></i><i></i><i></i><em>sensante · interface web</em></span>
+                        <img src="images/sensante.jpg" alt="Interface web de SénSanté" loading="lazy" decoding="async">
+                    </div>
+                    <p class="card-tag">Machine Learning · Python, FastAPI</p>
+                    <h3>SénSanté</h3>
+                    <p>
+                        Assistant de pré-diagnostic médical pour le Sénégal : à partir des symptômes saisis,
+                        un modèle de Machine Learning prédit la maladie la plus probable parmi le paludisme,
+                        la grippe et la typhoïde. Le modèle est exposé par une API REST FastAPI,
+                        documentée automatiquement (Swagger), et utilisée par une interface web.
+                    </p>
+                    <p>
+                        Projet académique réalisé pour le cours « Intégration de Modèles IA » à l'ESP.
+                        Il ne remplace pas un avis médical.
+                    </p>
+                    <div class="card-links">
+                        <a class="btn btn-secondary" href="https://github.com/jeynita/sensante" target="_blank" rel="noopener">Code source</a>
+                    </div>
+                </article>
+
+                <!-- Application Bibliothèque -->
+                <article class="card">
+                    <p class="card-tag">Application Java · Gestion de bibliothèque</p>
+                    <h3>Application Bibliothèque</h3>
+                    <p>
+                        Application Java de gestion de bibliothèque, réalisée à l'École Supérieure
+                        Polytechnique de Dakar.
+                    </p>
+                    <div class="card-links">
+                        <a class="btn btn-secondary" href="https://github.com/jeynita/application-bibliotheque" target="_blank" rel="noopener">Code source</a>
+                    </div>
+                </article>
+
+                <!-- Site Actu Dynamique -->
+                <article class="card">
+                    <div class="card-shot">
+                        <span class="card-shot__bar" aria-hidden="true"><i></i><i></i><i></i><em>localhost/Site_Actu_Dynamique</em></span>
+                        <img src="images/site-actu-dynamique.jpg" alt="Page d'accueil du Site Actu Dynamique" loading="lazy" decoding="async">
+                    </div>
+                    <p class="card-tag">Site web dynamique · PHP, MySQL, JavaScript</p>
+                    <h3>Site Actu Dynamique</h3>
+                    <p>
+                        Site d'actualité avec consultation publique des articles et gestion de contenu
+                        selon trois profils : visiteur, éditeur et administrateur. Back-end PHP (PDO) et MySQL,
+                        sessions pour protéger les pages, requêtes préparées contre les injections SQL
+                        et validation des formulaires côté client et côté serveur.
+                    </p>
+                    <div class="card-links">
+                        <a class="btn btn-secondary" href="https://github.com/jeynita/Site_Actu_Dynamique" target="_blank" rel="noopener">Code source</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             3. À PROPOS
+        ========================== -->
+        <section class="section" id="a-propos">
+            <p class="section-label">À propos</p>
+            <h2>Mon parcours</h2>
+
+            <div class="about-grid">
+                <figure class="portrait">
+                    <span class="portrait-bg" aria-hidden="true"></span>
+                    <div class="portrait-frame">
+                        <img src="images/photo.jpg" alt="Portrait de Dieynaba Baldé" width="600" height="600" loading="lazy">
+                    </div>
+                </figure>
+
+                <div class="about-text">
+                    <p class="lead">
+                        Je suis une personne particulièrement curieuse. J'aime comprendre comment les choses
+                        fonctionnent, les expérimenter, puis essayer à mon tour de construire.
+                        Chaque projet sur lequel je travaille me permet de gagner en maturité
+                        dans l'écosystème de la tech.
+                    </p>
+
+                    <ol class="timeline">
+                        <li>
+                            <span class="timeline-date">2026 - 2028</span>
+                            <p><strong>DIT Informatique (en cours)</strong>, École Supérieure Polytechnique, Dakar</p>
+                        </li>
+                        <li>
+                            <span class="timeline-date">Mai - juillet 2026</span>
+                            <p><strong>Stage de 3 mois</strong> chez InTouch Group</p>
+                        </li>
+                        <li>
+                            <span class="timeline-date">2026</span>
+                            <p><strong>DUT en génie logiciel</strong>, École Supérieure Polytechnique, Dakar</p>
+                        </li>
+                        <li>
+                            <span class="timeline-date">2023 - 2024</span>
+                            <p><strong>BAC S2</strong>, Groupe Scolaire Seydou Nourou Tall, Pikine</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========================
+             VIE ASSOCIATIVE ET ÉVÉNEMENTS
+        ========================== -->
+        <section class="section" id="engagement">
+            <p class="section-label">Engagement</p>
+            <h2>Vie associative et événements</h2>
+
+            <p class="lead">
+                Au-delà du code, j'aime m'engager dans des projets collectifs :
+                hackathons, vie associative et événements.
+            </p>
+
+            <!--
+                Pour enrichir une carte, ajoute dans <div class="event-tags"> :
+                    <span class="event-tag">Mois année</span>
+                et après le titre :
+                    <p><strong>Mon rôle :</strong> ...</p>
+            -->
+            <div class="events-grid">
+
+                <article class="event">
+                    <span class="event-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
+                    </span>
+                    <div class="event-tags">
+                        <span class="event-tag">Hackathon</span>
+                        <span class="event-tag">Dakar</span>
+                    </div>
+                    <h3>Hackathon du Musée des Civilisations Noires</h3>
+                    <p>
+                        J'ai participé à un hackathon réalisé pour le Musée des Civilisations Noires,
+                        à Dakar.
+                    </p>
+                </article>
+
+                <article class="event event--alt">
+                    <span class="event-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.2c2.4.4 4 2.4 4 5.2"/></svg>
+                    </span>
+                    <div class="event-tags">
+                        <span class="event-tag">Vie associative</span>
+                        <span class="event-tag">ESP</span>
+                    </div>
+                    <h3>Club Synapse, École Supérieure Polytechnique</h3>
+                    <p>
+                        Membre du club Synapse de l'ESP. J'ai participé à plusieurs événements,
+                        dont l'organisation du 60e anniversaire de l'école.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             4. COMPÉTENCES
+        ========================== -->
+        <section class="section" id="competences">
+            <p class="section-label">Compétences</p>
+            <h2>Ce que je maîtrise</h2>
+
+            <ul class="skills">
+                <li>Java</li>
+                <li>Spring Boot</li>
+                <li>JDBC</li>
+                <li>MySQL</li>
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>Node.js</li>
+                <li>React</li>
+                <li>PHP</li>
+                <li>HTML / CSS</li>
+                <li>Git / GitHub</li>
+                <li>Docker</li>
+                <li>Google Cloud</li>
+                <li>OAuth2 / Keycloak</li>
+                <li>UML / Merise</li>
+            </ul>
+        </section>
+
+
+        <!-- =========================
+             5. CONTACT
+        ========================== -->
+        <section class="section" id="contact">
+            <p class="section-label">Contact</p>
+            <h2>Travaillons ensemble</h2>
+
+            <p class="lead">
+                Si mon profil t'intéresse, n'hésite pas à m'écrire. J'ai hâte de te lire !
+            </p>
+
+            <div class="contact-links">
+                <a class="btn btn-primary" href="mailto:dieynababalde362@gmail.com">Envoyer un e-mail</a>
+                <a class="btn btn-secondary" href="docs/cv-dieynaba-balde.pdf" target="_blank" rel="noopener" data-cv-open>Consulter mon CV</a>
+                <a class="btn btn-secondary" href="https://www.linkedin.com/in/dieynaba-balde-01b881343" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn btn-secondary" href="https://github.com/jeynita" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Dieynaba Baldé · Dakar · Sénégal</p>
+    </footer>
+
+    <!-- Transition « livre » (animée par GSAP) -->
+    <div class="book" id="book" aria-hidden="true">
+        <div class="book__left">
+            <p class="book__brand">dieynaba.baldé</p>
+        </div>
+        <div class="book__leaf">
+            <div class="book__face book__front"></div>
+            <div class="book__face book__back">
+                <p class="book__num" id="book-num">01</p>
+                <p class="book__title" id="book-title">accueil</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

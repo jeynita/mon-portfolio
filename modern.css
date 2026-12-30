@@ -1,0 +1,35 @@
+@keyframes aurore { to { transform: translate(6vw, 4vh) scale(1.1); } }
+body::after {
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background: radial-gradient(36vw 36vw at 15% 25%, rgba(227,174,85,.28), transparent 70%),
+              radial-gradient(34vw 34vw at 80% 75%, rgba(192,89,47,.18), transparent 70%);
+  animation: aurore 14s ease-in-out infinite alternate;
+}
+.header { background: rgba(251,246,236,.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.saladier { box-shadow: 0 0 50px -8px rgba(227,174,85,.8); }
+
+/* Un meme style partout : la page de carnet */
+.card, .event {
+  position: relative; border-radius: 6px 24px 24px 6px; border: 1px solid var(--line);
+  border-left: 8px solid var(--clay);
+  background: radial-gradient(320px circle at var(--mx,50%) var(--my,-40%), rgba(227,174,85,.25), transparent 70%), #fbf6ec;
+}
+.cards, .events-grid { perspective: 1400px; }
+.card:hover, .event:hover { rotate: y -5deg; box-shadow: 14px 22px 40px -18px rgba(31,42,68,.45); }
+.skills li:hover { box-shadow: 0 0 18px rgba(227,174,85,.8); }
+.portrait-frame { border-radius: 6px 24px 24px 6px; box-shadow: -8px 0 0 var(--clay); }
+
+/* La couverture du livre */
+.couv {
+  position: absolute; inset: -1px -1px -1px -8px; z-index: 3; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
+  padding: 20px; text-align: center; border-radius: 6px 24px 24px 6px;
+  background: linear-gradient(90deg, #141c31 0 14px, #1f2a44 14px);
+  color: #fbf6ec; font-family: var(--display); font-size: 1.6rem;
+  transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform 1.2s cubic-bezier(.6,0,.2,1), opacity .3s .9s;
+}
+.couv small { color: #e3ae55; font-size: .9rem; letter-spacing: 3px; }
+.ouvert > .couv { transform: perspective(1400px) rotateY(-140deg); opacity: 0; }
+@media (max-width: 760px) { .header { position: relative; top: 0; } }
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } .couv { display: none; } }

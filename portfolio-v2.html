@@ -1,0 +1,80 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dieynaba Baldé | Portfolio</title>
+<meta name="description" content="Étudiante en DIT1 Informatique à l'ESP de Dakar, à la recherche d'une alternance en développement logiciel.">
+<link rel="icon" href="favicon.svg"><meta property="og:image" content="https://jeynita.github.io/mon-portfolio/preview-v2.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe2;--card:#fffaf1;--ink:#1f2a44;--mu:#55556a;--clay:#a24826;--och:#e3ae55;--line:#1f2a441f}
+@media(prefers-color-scheme:dark){:root{--bg:#11182b;--card:#1b2440;--ink:#fbf6ec;--mu:#c3c1d3;--clay:#e58a5c;--line:#fbf6ec22;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--mu);font:16px/1.6 "DM Sans",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,serif;color:var(--ink);line-height:1.1}h1{font-size:clamp(3.5rem,11vw,7rem)}h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:2rem}h3{font-size:1.5rem}
+em{color:var(--clay)}a{color:var(--clay)}
+header{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 6vw;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(14px)}
+nav{display:flex;gap:1.2rem;overflow-x:auto}nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:.5rem 0;border-bottom:2px solid transparent}nav a.on{border-color:var(--clay)}
+#bar{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--och),#c0592f);transform:scaleX(0);transform-origin:left;z-index:10}
+section{max-width:1100px;margin:auto;padding:5rem 6vw}
+.hero{min-height:85vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:center;gap:3rem}
+.hero p{margin:1.2rem 0;max-width:34rem}
+.btn{display:inline-block;min-height:44px;padding:.6rem 1.3rem;margin:.3rem .3rem 0 0;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);background:none;font:600 1rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
+.pri{background:#a24826;border-color:#a24826;color:#fff}
+.pot{background:#1f2a44;border:2px solid var(--och);border-radius:30px 30px 50% 50%/30px 30px 25% 25%;min-height:320px;display:grid;place-content:center;text-align:center;padding:2rem;color:#fbf6ec;box-shadow:0 0 70px -15px var(--och)}
+.pot strong{font:600 2.6rem Fraunces,serif;display:block;margin-bottom:1.5rem}.pot .btn{background:var(--och);border-color:var(--och);color:#1f2a44}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2rem;perspective:1600px}
+.book{position:relative;background:var(--card);border-left:8px solid #c0592f;border-radius:6px 24px 24px 6px;box-shadow:0 20px 40px -25px #0007;transition:rotate .4s,translate .4s;display:flex;flex-direction:column}
+.book:hover{rotate:y -5deg;translate:0 -6px}
+.shot{height:220px;width:100%;object-fit:cover;object-position:top;border-radius:0 24px 0 0}
+.ph{display:grid;place-content:center;background:#1f2a44;color:var(--och);font:italic 600 2.5rem Fraunces,serif}
+.in{padding:1.5rem;flex:1}.tag{font-weight:700;font-size:.85rem;color:var(--clay)}
+.cover{position:absolute;inset:0 0 0 -8px;background:#1f2a44;color:#fbf6ec;border-radius:6px 24px 24px 6px;display:none;place-content:center;font:600 2rem Fraunces,serif;text-align:center;transform-origin:left;backface-visibility:hidden;pointer-events:none}
+.tl{list-style:none;padding-left:1.5rem;border-left:3px solid var(--och)}.tl li{margin-bottom:1.5rem}.tl b{color:var(--ink);display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;align-items:start}
+.photo{width:100%;max-width:340px;border-radius:6px 24px 24px 6px;box-shadow:-10px 10px 0 #c0592f}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem}
+.box span{display:inline-block;margin:.3rem .2rem 0 0;padding:.3rem .8rem;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+footer{text-align:center;padding:2rem}
+@media(max-width:500px){header>a{display:none}nav{width:100%;justify-content:space-between;gap:.5rem;font-size:.9rem}}
+</style></head><body>
+<div id="bar"></div>
+<header><a href="#accueil" class="btn pri" aria-label="Accueil">DB</a><nav><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero" id="accueil">
+<div><p class="tag intro">DIEYNABA BALDÉ · ÉTUDIANTE EN INFORMATIQUE</p><h1 class="intro" lang="wo">Dalal ak <em>jàmm.</em></h1>
+<p class="intro">Étudiante en DIT1 à l'ESP de Dakar, je conçois et déploie des applications web et Java, de l'idée à la mise en ligne.</p>
+<p class="intro"><b>● À la recherche d'une alternance à Dakar</b></p>
+<div class="intro"><a class="btn pri" href="#projets">Voir mes projets</a><a class="btn" href="docs/cv-dieynaba-balde.pdf" target="_blank">Mon CV</a></div></div>
+<div class="pot intro"><strong id="mot" aria-live="polite">Java</strong><button class="btn" id="tirer">Tirer un mot</button></div>
+</section>
+<section id="projets"><h2>Ce que j'ai construit</h2><div class="books">
+<article class="book"><img class="shot" src="images/senegal-challenge.jpg" alt="Jeu Sénégal Challenge"><div class="in"><p class="tag">HTML · CSS · JavaScript</p><h3>Sénégal Challenge</h3><p>Jeu de mime et de devinettes entre amis sur un seul téléphone, amélioré grâce aux retours de joueurs.</p><a class="btn pri" href="https://senegal-challenge.netlify.app" target="_blank" rel="noopener">Jouer</a><a class="btn" href="https://github.com/jeynita/senegal-challenge" target="_blank" rel="noopener">Code</a></div></article>
+<article class="book"><img class="shot" src="images/sensante.jpg" alt="Interface de SénSanté"><div class="in"><p class="tag">Python · FastAPI · Machine Learning</p><h3>SénSanté</h3><p>Pré-diagnostic (paludisme, grippe, typhoïde) à partir des symptômes. Projet académique, ne remplace pas un avis médical.</p><a class="btn" href="https://github.com/jeynita/sensante" target="_blank" rel="noopener">Code</a></div></article>
+<article class="book"><img class="shot" src="images/site-actu-dynamique.jpg" alt="Accueil du Site Actu"><div class="in"><p class="tag">PHP · MySQL · JavaScript</p><h3>Site Actu Dynamique</h3><p>Actualités avec trois profils (visiteur, éditeur, administrateur) et requêtes préparées contre les injections SQL.</p><a class="btn" href="https://github.com/jeynita/Site_Actu_Dynamique" target="_blank" rel="noopener">Code</a></div></article>
+<article class="book"><div class="shot ph">Bibliothèque</div><div class="in"><p class="tag">Java</p><h3>Application Bibliothèque</h3><p>Gestion de bibliothèque réalisée à l'École Supérieure Polytechnique de Dakar.</p><a class="btn" href="https://github.com/jeynita/application-bibliotheque" target="_blank" rel="noopener">Code</a></div></article>
+</div></section>
+<section id="parcours"><h2>Mon parcours</h2><div class="two"><img class="photo up" src="images/photo.jpg" alt="Portrait de Dieynaba Baldé">
+<div><p class="up">Curieuse, j'aime comprendre comment les choses fonctionnent, expérimenter, puis construire à mon tour.</p><br><ol class="tl">
+<li class="up"><b>DIT Informatique (en cours)</b>2026 - 2028 · ESP, Dakar</li><li class="up"><b>Stage chez InTouch Group</b>Mai - juillet 2026</li><li class="up"><b>DUT en génie logiciel</b>2026 · ESP, Dakar</li><li class="up"><b>BAC S2</b>2023 - 2024 · Seydou Nourou Tall, Pikine</li></ol></div></div>
+<div class="two" style="margin-top:3rem"><div class="box up"><h3>Hackathon</h3><p>Participation au hackathon du Musée des Civilisations Noires, à Dakar.</p></div><div class="box up"><h3>Club Synapse</h3><p>Membre du club de l'ESP, participation à l'organisation du 60e anniversaire de l'école.</p></div></div></section>
+<section id="competences"><h2>Les technos que j'utilise</h2><div class="two">
+<div class="box up"><h3>Back-end</h3><span>Java</span><span>Spring Boot</span><span>JDBC</span><span>Python</span><span>FastAPI</span><span>Node.js</span><span>PHP</span></div>
+<div class="box up"><h3>Web</h3><span>JavaScript</span><span>TypeScript</span><span>React</span><span>HTML / CSS</span></div>
+<div class="box up"><h3>Données et outils</h3><span>MySQL</span><span>Git / GitHub</span><span>Docker</span><span>Google Cloud</span><span>OAuth2 / Keycloak</span><span>UML / Merise</span></div></div></section>
+<section id="contact"><h2>Travaillons ensemble</h2><p class="up">Si mon profil t'intéresse, écris-moi. J'ai hâte de te lire !</p>
+<a class="btn pri" href="mailto:dieynababalde362@gmail.com">Envoyer un e-mail</a><button class="btn" id="copier">Copier l'adresse</button><a class="btn" href="https://www.linkedin.com/in/dieynaba-balde-01b881343" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/jeynita" target="_blank" rel="noopener">GitHub</a></section>
+</main><footer>Dieynaba Baldé · Dakar · Sénégal</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),mots=["Java","Spring Boot","Python","FastAPI","JavaScript","React","PHP","MySQL","Docker"];let i=0;
+$("#tirer").onclick=()=>{i=(i+1+Math.floor(Math.random()*(mots.length-1)))%mots.length;$("#mot").textContent=mots[i];window.gsap&&gsap.fromTo("#mot",{y:30,opacity:0},{y:0,opacity:1})};
+$("#copier").onclick=async e=>{try{await navigator.clipboard.writeText("dieynababalde362@gmail.com");e.target.textContent="Adresse copiée"}catch{e.target.textContent="dieynababalde362@gmail.com"}};
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+gsap.to("#bar",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
+document.querySelectorAll("nav a").forEach(a=>ScrollTrigger.create({trigger:a.hash,start:"top 45%",end:"bottom 45%",toggleClass:{targets:a,className:"on"}}));
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+gsap.from(".intro",{y:40,opacity:0,stagger:.09,duration:.8,ease:"power3.out"});
+gsap.utils.toArray(".up").forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.7,scrollTrigger:{trigger:el,start:"top 88%",once:true}}));
+gsap.utils.toArray(".book").forEach((b,n)=>{const c=document.createElement("div");c.className="cover";c.setAttribute("aria-hidden","true");c.textContent=b.querySelector("h3").textContent;c.style.display="grid";b.append(c);
+gsap.to(c,{rotationY:-150,autoAlpha:0,duration:1.2,delay:.3+(n%2)*.4,ease:"power2.inOut",scrollTrigger:{trigger:b,start:"top 70%",once:true}})});
+}}
+</script></body></html>
