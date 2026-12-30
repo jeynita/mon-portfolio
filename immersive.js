@@ -48,20 +48,20 @@ $$('img[data-slot]').forEach(img => {
 async function world() {
   const THREE = await import('three')
   const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js')
-  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true })
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true })
   const small = matchMedia('(max-width: 800px)').matches
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5))
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 80)
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture
-  
-  scene.fog = new THREE.Fog(0x120b1c, 8, 34)
+  scene.background = new THREE.Color(0x101117)
+  scene.fog = new THREE.Fog(0x101117, 8, 34)
 
   // Une étape par espace : chaque section et chaque projet
   const stops = $$('#accueil, #a-propos, .project, #competences, #engagement, #contact')
   const GAP = 14
-  const skies = [0x150c22, 0x1c0f28, 0x2a0d22, 0x241508, 0x08201d, 0x0b1a2e, 0x250b1e, 0x100c2a, 0x1f1030, 0x2b1220].map(c => new THREE.Color(c))
-  const tints = [0xd9b4e8, 0xf2a7c8, 0xff86bd, 0xf0a860, 0x6fe0c4, 0x86b8ff, 0xff8fb0, 0xa79bff, 0xe8b6ff, 0xffc09a]
+  const skies = [0x101117, 0x131620, 0x171419, 0x1a1615, 0x101a1c, 0x111724, 0x191419, 0x14141f, 0x191720, 0x1f1816].map(c => new THREE.Color(c))
+  const tints = [0xe8dcd2, 0xd6a99a, 0xc9a97e, 0x8aa9ad, 0xb9b0c9, 0xe8dcd2, 0xd6a99a, 0x8aa9ad, 0xc9a97e, 0xd6a99a]
   const shapes = [
     new THREE.IcosahedronGeometry(1.5, small ? 24 : 48), new THREE.TorusKnotGeometry(1, .3, 160, 20),
     new THREE.TorusGeometry(1.4, .34, 24, 100), new THREE.OctahedronGeometry(1.6), new THREE.DodecahedronGeometry(1.4)
@@ -76,7 +76,15 @@ async function world() {
     }
     const g = new THREE.Group()
     g.add(new THREE.Mesh(shapes[i % shapes.length], mat))
-    const arch = new THREE.Mesh(new THREE.TorusGeometry(6, .025, 8, 160), new THREE.MeshBasicMaterial({ color: tints[i % 10] }))
+    const v = (x, y) => new THREE.Vector3(x, y, 0)
+    const top = Array.from({ length: 23 }, (_, k) => v(-5 * Math.cos((k + 1) * Math.PI / 24), 1 + 5 * Math.sin((k + 1) * Math.PI / 24)))
+    const curve = new THREE.CatmullRomCurve3([v(-5, -6), v(-5, -2.5), v(-5, 1), ...top, v(5, 1), v(5, -2.5), v(5, -6)])
+    const arch = new THREE.Group()
+    ;[1, 1.12].forEach((s, k) => {
+      const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, k ? .012 : .035, 8), new THREE.MeshBasicMaterial({ color: tints[i % 10] }))
+      m.scale.setScalar(s)
+      arch.add(m)
+    })
     arch.position.z = -4
     scene.add(g, arch)
     arch.position.z += -i * GAP
@@ -84,18 +92,27 @@ async function world() {
   })
 
   const depth = stops.length * GAP
-  const shards = new THREE.InstancedMesh(new THREE.SphereGeometry(.16, 12, 8).scale(1, 1.7, .15),
-    new THREE.MeshStandardMaterial({ color: 0xffb3d1, metalness: .55, roughness: .3 }), small ? 160 : 360)
+  const shards = new THREE.InstancedMesh(new THREE.SphereGeometry(.07, 12, 12),
+    new THREE.MeshStandardMaterial({ color: 0xf3e9df, metalness: .9, roughness: .15 }), small ? 160 : 360)
   const o = new THREE.Object3D()
   for (let i = 0; i < shards.count; i++) {
     o.position.set((Math.random() - .5) * 22, (Math.random() - .5) * 14, 8 - Math.random() * depth)
     o.rotation.set(Math.random() * 6, Math.random() * 6, 0)
-    o.scale.set(Math.random() + .2, Math.random() * 2 + .3, .5)
+    o.scale.setScalar(Math.random() + .3)
     o.updateMatrix()
     shards.setMatrixAt(i, o.matrix)
   }
-  const lamp = new THREE.PointLight(0xff9acb, 60, 20)
+  const lamp = new THREE.PointLight(0xe8c3ad, 60, 20)
   scene.add(shards, lamp)
+  const sea = new THREE.Points(new THREE.PlaneGeometry(30, depth + 20, small ? 50 : 90, small ? 220 : 400).rotateX(-Math.PI / 2),
+    new THREE.PointsMaterial({ color: 0x8aa9ad, size: .035, transparent: true, opacity: .65 }))
+  sea.position.set(0, -5, -depth / 2)
+  sea.material.onBeforeCompile = s => {
+    s.uniforms.t = time
+    s.vertexShader = 'uniform float t;\n' + s.vertexShader.replace('#include <begin_vertex>',
+      'vec3 transformed = position; transformed.y += sin(position.x*.7+t)*.35 + sin(position.z*.45+t*1.3)*.35;')
+  }
+  scene.add(sea)
 
   const progress = () => {
     const y = scrollY + innerHeight / 2
@@ -119,11 +136,10 @@ async function world() {
     time.value = ms / 1400
     at = calm ? progress() : at + (progress() - at) * Math.min(1, dt * 4)
     const i = Math.floor(at), f = at - i
-    scene.fog.color.lerpColors(skies[i % 10], skies[(i + 1) % 10], f)
-    
+    scene.background.lerpColors(skies[i % 10], skies[(i + 1) % 10], f)
+    scene.fog.color.copy(scene.background)
     camera.position.set(mx * 1.4, -my, 9 - at * GAP)
     camera.lookAt(0, 0, -at * GAP - 4)
-    shards.rotation.z = Math.sin(ms / 6000) * .08
     lamp.position.set(mx * 8, -my * 6, 3 - at * GAP)
     const wide = innerWidth > 800
     pieces.forEach((p, n) => {
@@ -151,25 +167,21 @@ world().catch(() => document.body.classList.add('nogl'))
 const zoom = document.getElementById('zoom')
 $$('.scene img, .portal img').forEach(img => {
   img.tabIndex = 0
-  img.setAttribute('role', 'button')
-  const open = () => { const big = zoom.querySelector('img'); big.src = img.src; big.alt = img.alt; zoom.showModal() }
-  img.onclick = open
+  const open = () => { const z = zoom.querySelector('img'); z.src = img.src; z.alt = img.alt; zoom.showModal() }
+  img.onclick = e => { e.stopPropagation(); open() }
   img.onkeydown = e => { if (e.key === 'Enter') open() }
 })
+zoom.onclick = () => zoom.close()
 
-// Photos de Dakar : une par espace, en fondu et parallaxe
-const photos = $$('#dakar img')
-photos.forEach(p => p.onerror = () => p.remove())
-const spaces = $$('main > section')
-const show = i => photos.forEach((p, n) => p.classList.toggle('on', n === i))
-show(0)
-const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && show(spaces.indexOf(e.target))), { rootMargin: '-50% 0px -50%' })
-spaces.forEach(s => seen.observe(s))
-
-if (window.gsap && !calm) {
+if (window.gsap && window.ScrollTrigger && !calm) {
   gsap.registerPlugin(ScrollTrigger)
-  gsap.from('h1', { yPercent: 40, rotateX: -60, opacity: 0, duration: 1.6, ease: 'expo.out' })
-  gsap.to('#dakar', { yPercent: -6, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1 } })
-  gsap.utils.toArray('h2').forEach(t => gsap.from(t, { x: -80, opacity: 0, skewY: 5, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: t, start: 'top 85%' } }))
-  gsap.utils.toArray('.project .art').forEach((a, i) => gsap.from(a, { rotateY: i % 2 ? -35 : 35, z: -200, scale: .85, ease: 'none', scrollTrigger: { trigger: a, start: 'top 95%', end: 'top 35%', scrub: 1 } }))
+  const scrub = (el, from, to, end = 'center center') =>
+    gsap.fromTo(el, from, { ...to, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end, scrub: 1 } })
+  $$('.project .art').forEach((el, i) => scrub(el, { rotateY: i % 2 ? -32 : 32, z: -260, opacity: .2 }, { rotateY: 0, z: 0, opacity: 1 }))
+  $$('.dakar .door').forEach(el => {
+    scrub(el, { y: 120, rotateX: 18, transformPerspective: 900 }, { y: 0, rotateX: 0 })
+    scrub(el.firstElementChild, { yPercent: -5, scale: 1.14 }, { yPercent: 0, scale: 1.04 }, 'bottom top')
+  })
+  $$('h2').forEach(el => scrub(el, { x: -70, opacity: 0 }, { x: 0, opacity: 1 }, 'top 55%'))
+  addEventListener('load', () => ScrollTrigger.refresh())
 }
